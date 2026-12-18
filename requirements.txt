@@ -1,7 +1,11 @@
-ultralytics
+ultralytics==8.4.246
 torch
 torchvision
 pandas
 Pillow
 tqdm
 PyYAML
+av>=12
+folium>=0.16
+lap>=0.5.12
+streamlit>=1.63
