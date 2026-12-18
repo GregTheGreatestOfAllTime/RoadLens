@@ -9,36 +9,36 @@ RoadLens turns dashcam footage and synchronised GPS data into a ranked list of r
 ## Phase 1 — Verify inputs and set up the project
 
 - [ ] Check the [official rules](https://coers.iitm.ac.in/road-safety-hackathon-2027/), data licences and attribution requirements.
-- [ ] Set up a Python environment with PyTorch, Ultralytics, OpenCV, Pandas, Streamlit and Folium. Record working versions.
+- [x] Set up the Python environment and [record working versions](docs/HANDOFF.md).
 - [ ] Select a small labelled Indian sample from [RDD2022](https://doi.org/10.6084/m9.figshare.21431547.v1) for detection checks.
-- [ ] Find a continuous sequence covering several segments in [ThirdEyeLabs](https://huggingface.co/datasets/thirdeyelabs/indian-road-dataset). Verify frame timestamps against the GPS track. Use a geotagged [Mapillary](https://www.mapillary.com/app/) sequence if needed.
-- [ ] Run the [RDD2022 YOLOv8s checkpoint](https://huggingface.co/SreekarAditya/yolo-rdd2022-benchmark/tree/main) (`yolov8s_seed0_best.pt`) on a few images. Verify the class mapping.
+- [x] Reconstruct the [Chandigarh and Delhi sequences](docs/video_gps.md#indian-road-samples) and match the supplied GPS rows assuming aligned starts.
+- [x] Run the repository's YOLO11s checkpoint and verify the six-class mapping.
 
 **Checkpoint** — A teammate can reproduce a detection and match a sample frame to its location.
 
 ## Phase 2 — Detect hazards
 
-- [ ] Extract frames with OpenCV and preserve their source timestamps.
-- [ ] Detect potholes and longitudinal, transverse and alligator cracks. Save bounding boxes, confidence scores and annotated frames.
-- [ ] Use [ByteTrack](https://docs.ultralytics.com/modes/track/) to group repeated sightings. Check for split tracks and count each defect once.
+- [x] Extract frames with PyAV and preserve presentation timestamps relative to the first frame.
+- [x] Detect damage and save annotated frames, counts and peak track confidence.
+- [x] Use ByteTrack to group repeated sightings by class. Field checks for split tracks remain in Phase 5.
 - [ ] For marked roads, try [YOLOP](https://github.com/hustvl/YOLOP) with `End-to-end.pth` and OpenCV to estimate marking continuity and contrast. Use the [lane quality study](https://arxiv.org/abs/2610.28508) as a reference. Mark unclear or absent markings as unassessed.
 
 **Checkpoint** — A short sequence produces a reviewable table of distinct defects with supporting images.
 
 ## Phase 3 — Map and rank segments
 
-- [ ] Match frames to GPS timestamps and flag gaps. Treat the camera position as an approximate defect location.
-- [ ] Accumulate distance along the route and split it into roughly 100 m segments. Assign each track to one segment using its clearest frame.
-- [ ] Start by ranking comparable segments by distinct defect count. Show counts by class and lane observations separately. Flag incomplete coverage for review.
+- [x] Match frames to GPS timestamps and flag gaps. Treat the camera position as an approximate defect location.
+- [x] Split the route into roughly 100 m segments and assign each mapped track using its highest-confidence observation.
+- [x] Rank by mean frame score and summed track score. Flag partial segments.
 - [ ] Document any added severity weights and check whether changing them alters the top priorities.
 
 **Checkpoint** — A reviewer can trace the highest-ranked segment back to individual detections. The ranking indicates inspection priority, not predicted crash risk.
 
 ## Phase 4 — Integrate the dashboard
 
-- [ ] Accept video with a GPS track or a timestamped frame sequence in Streamlit.
-- [ ] Link a Folium route map to a ranked table with segment distance, defect counts, lane observations and evidence frames.
-- [ ] Show unmapped detections separately and export the segment table as CSV.
+- [x] Accept a video and GPS CSV in Streamlit.
+- [x] Show a Folium route map, ranked table, segment coverage and annotated evidence frames.
+- [x] Show unmatched frames separately and export the segment table as CSV.
 
 **Checkpoint** — A user can load a sequence, inspect the top segment and download the results without editing code.
 
