@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local testing
+sample_images/
+
+# Dataset files
+data/raw/
+data/processed/
+datasets/
+
+# Training outputs
+runs/
+wandb/
+
+# Secrets
+.env
+kaggle.json
