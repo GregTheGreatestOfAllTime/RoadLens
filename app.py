@@ -61,7 +61,7 @@ if st.sidebar.toggle("Weather evaluation"):
 
 with st.sidebar:
     st.header("Audit a drive")
-    drives = {f"{city.title()} · India": base / city for city in ("chandigarh", "delhi")
+    drives = {f"{city.title()} · India": base / city for city in ("chandigarh", "delhi", "panipat")
               if all((base / city / file).is_file() for file in ("drive.mp4", "gps.csv"))}
     mode = st.radio("Input", [*drives, "Upload files"])
     upload = mode == "Upload files"
@@ -108,7 +108,7 @@ if "result" not in st.session_state:
     st.write("Choose a video and a GPS track in the sidebar, then run the audit.")
     st.code("timestamp,latitude,longitude\n0.10,12.98000,80.23000\n1.10,12.98019,80.23000", language="csv")
     if not drives:
-        st.caption("See docs/video_gps.md to prepare the Chandigarh and Delhi samples.")
+        st.caption("See docs/video_gps.md to prepare the Chandigarh, Delhi and Panipat samples.")
     st.stop()
 
 out, source = st.session_state.result

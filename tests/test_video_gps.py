@@ -5,11 +5,20 @@ from pathlib import Path
 import av
 from PIL import Image
 
+from examples.india_drives import unique_fixes
+
 from src.segment_report import aggregate, read, report
 from src.video_gps import extract, load_track, match, timestamp, write_csv
 
 
 class VideoGPS(unittest.TestCase):
+    def test_sample_gps_duplicates(self):
+        fix = dict(ts=1000, lat=29.36, lon=76.95)
+        following = dict(fix, ts=2000)
+        self.assertEqual(unique_fixes([fix, fix.copy(), following]), [fix, following])
+        with self.assertRaises(ValueError):
+            unique_fixes([fix, dict(fix, lon=77)])
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

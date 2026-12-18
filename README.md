@@ -31,8 +31,9 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Upload an Indian road video and timestamped CSV, or [prepare the Chandigarh and Delhi drives](docs/video_gps.md#indian-road-samples)
-and select **Run audit**. Both samples use recorded GPS from ThirdEye Labs.
+Upload an Indian road video and timestamped CSV, or [prepare the Chandigarh, Delhi and Panipat drives](docs/video_gps.md#indian-road-samples)
+and select **Run audit**. All three use recorded GPS from ThirdEye Labs.
+See the [Panipat night review](docs/video_gps.md#panipat-night-review) for two uncertain predictions that influence the ranking.
 
 ## Dataset
 
