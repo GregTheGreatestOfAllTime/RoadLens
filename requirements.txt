@@ -5,3 +5,11 @@ pandas
 Pillow
 tqdm
 PyYAML
+numpy
+opencv-python
+lap>=0.5.12
+streamlit>=1.40
+folium
+streamlit-folium
+albumentations>=2,<3
+defusedxml

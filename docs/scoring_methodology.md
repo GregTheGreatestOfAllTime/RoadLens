@@ -1,5 +1,13 @@
 # Image-level damage scoring
 
+## Route dashboard
+
+The video pipeline sends detections from confidence 0.10 to Ultralytics ByteTrack, which applies its own track confirmation thresholds. Only assigned tracks count. The highest-confidence sighting supplies the box, class, timestamp and evidence. OpenCV frame times fall back to frame index divided by FPS when necessary. Verify alignment on variable-rate recordings.
+
+GPS positions interpolate linearly between fixes. Gaps over 3 seconds break the route. Distance follows the GPS path using the haversine formula. Each 100 m segment (including tails at least 95 m) needs frame times spanning its full duration without gaps over 3 seconds. Others remain visible without ranks. Coverage does not measure image quality.
+
+Primary rank uses distinct damage tracks, with ties sharing a rank. D44 and optional lane observations are separate. The secondary rank uses the weights below once per damage track. In the synthetic example, segment 2 leads by count (2 vs 1), but segment 1 leads by weight (4.5 vs 2.3). Neither rank estimates crash probability.
+
 ## Formula
 
 For detection `i`:

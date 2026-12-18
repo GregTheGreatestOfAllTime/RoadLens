@@ -33,6 +33,6 @@ The project used six labels:
 | D40 | Pothole |
 | D44 | White-line deterioration |
 
-The split files in `splits/` list image IDs without file extensions. They preserve the existing experiment's assignments; they do not include image data or annotations.
+The files in `splits/` are placeholders. Recover the original IDs from the experiment records or [select a new evaluation subset](../docs/validation.md). The counts below cannot reconstruct the original partitions.
 
 Recorded split sizes: 2,920 training, 373 validation and 371 test images (3,664 total).
