@@ -24,12 +24,11 @@ Use a Python 3.11 environment with Git LFS installed. Run from the repository ro
 ```bash
 git lfs pull
 python -m pip install -r requirements.txt
-python examples/make_sample.py
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Choose **Synthetic GPS demo** and **Run audit**, or upload a video and timestamped CSV.
-See [video inputs, tracking and validation](docs/video_gps.md) for real recordings.
+Upload an Indian road video and timestamped CSV, or [prepare the Chandigarh and Delhi drives](docs/video_gps.md#indian-road-samples)
+and select **Run audit**. Both samples use recorded GPS from ThirdEye Labs.
 
 ## Dataset
 
