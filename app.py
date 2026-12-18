@@ -11,7 +11,53 @@ from src.video_gps import timestamp
 st.set_page_config(page_title="RoadLens · Route audit", layout="wide")
 base = ROOT / "data/processed"
 st.title("RoadLens")
-st.caption("ROAD CONDITION AUDIT   /   YOLO11s   /   100 m segments")
+st.caption("ROAD CONDITION AUDIT   /   YOLO11s   /   INDIA")
+
+
+def show_weather():
+    folder = ROOT / "results/weather"
+    if not (folder / "comparison.png").exists():
+        st.info("Run the weather evaluation described in docs/weather.md to generate the report.")
+        return
+    summary = pd.read_csv(folder / "summary.csv").set_index("condition")
+    classes = pd.read_csv(folder / "by_class.csv")
+    st.subheader("Visibility and detection performance")
+    st.write("The same 373 Indian validation images were evaluated in four conditions. "
+             "Darkness, rain and fog are simulations. Field performance may differ.")
+    for col, (name, row) in zip(st.columns(len(summary)), summary.iterrows()):
+        col.metric(name.title() + " · mAP50", f"{row.mAP50:.2%}",
+                   None if name == "normal" else f"{row.delta_mAP50_pp:+.2f} pp")
+    st.caption("Changes are percentage points relative to the original images. Higher scores are better.")
+    st.warning("Under simulated fog and rain the detector missed many labelled defects. "
+               "Review low-visibility footage before interpreting a low score as a clear road.")
+    overall, details, examples = st.tabs(["Overall results", "By damage class", "Detection examples"])
+    with overall:
+        st.image(str(folder / "comparison.png"), width="stretch")
+        st.dataframe(summary[["precision", "recall", "mAP50", "mAP50_95"]].style.format("{:.2%}"))
+        st.caption("Precision and recall use the validation F1 operating point for each run. "
+                   "They can change with the confidence threshold.")
+    with details:
+        wide = classes.pivot(index="label", columns="condition", values="mAP50")[summary.index]
+        wide.insert(0, "Boxes", classes[classes.condition == "normal"].set_index("label").instances)
+        st.write("Average precision at 50% intersection over union")
+        st.dataframe(wide.style.format({c: "{:.2%}" for c in summary.index}))
+        st.caption("D10 has only six labelled boxes and D01 has ten. Estimates for these classes are especially uncertain.")
+    with examples:
+        paths = sorted((base / "weather/examples").glob("D*.jpg"))
+        if paths:
+            path = st.selectbox("First validation image containing the selected label", paths,
+                                format_func=lambda p: p.stem)
+            st.image(str(path), width="stretch")
+            st.caption("Boxes are predictions at confidence ≥ 0.25. One example can contain several classes.")
+        else:
+            st.info("Detection images stay local. Follow docs/weather.md to generate them from RDD2022 India.")
+    for col, file in zip(st.columns(2), ["summary.csv", "by_class.csv"]):
+        col.download_button("Download " + file, (folder / file).read_bytes(), file, mime="text/csv")
+
+
+if st.sidebar.toggle("Weather evaluation"):
+    show_weather()
+    st.stop()
 
 with st.sidebar:
     st.header("Audit a drive")

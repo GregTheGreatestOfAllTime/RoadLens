@@ -1,6 +1,6 @@
 # Results
 
-Place released evaluation tables and plots here.
+See [weather/summary.csv](weather/summary.csv), [weather/by_class.csv](weather/by_class.csv) and [weather documentation](../docs/weather.md) for the paired synthetic visibility evaluation on the Indian validation set.
 
 Recommended:
 - `validation_metrics.csv`

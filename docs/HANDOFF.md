@@ -19,7 +19,7 @@ py -3.11 -m venv .venv
 
 With an existing checkout, save local edits, run `git fetch origin`, switch to the GPS branch and run `git pull --ff-only`. Start your changes on a new branch from that point. On macOS or Linux use `python3.11` and `.venv/bin/python`.
 
-Five tests cover timing, matching, tracking and ranking. They do not load the trained checkpoint. The actual `models/best.pt` file is 19,182,042 bytes. If it is a small text pointer, check Git LFS before running inference.
+The tests cover timing, matching, tracking, ranking, the recovered split and weather results. They do not load the trained checkpoint. The transform test skips when optional weather packages are absent. The actual `models/best.pt` file is 19,182,042 bytes. If it is a small text pointer, check Git LFS before running inference.
 
 The current Windows environment uses PyAV 18.1.1, PyTorch 2.12.0, Ultralytics 8.4.246, OpenCV 5.1.0.95, pandas 3.0.3, Streamlit 1.63.0 and Folium 0.20.0. These are observed versions, not a lockfile.
 
@@ -57,7 +57,7 @@ For a lightweight check without downloading footage, use the [synthetic timing f
 | --- | --- | --- |
 | 1 | Indian field validation | A reviewer can trace the human ranking and model ranking to the same route and time range. |
 | 2 | Duplicate and coverage checks | Document one repeated sighting and one boundary case with timestamps, track IDs and expected counts. |
-| 3 | Visibility evaluation | Compare the same labelled Indian frames before and after simulated degradation with fixed thresholds. Label simulations clearly. |
+| 3 | Visibility field check | Review the [simulated weather results](weather.md) and independently label a real Indian low-visibility recording. Report field results separately. |
 | 4 | Submission evidence | Prepare the eight idea points and a two-minute demo. Include limitations and dataset credits. |
 
 The [baseline metrics](../results/validation_summary.json) cover 373 validation images. Keep them separate from GPS match counts and field accuracy. Neither built-in route establishes rural performance or crash-risk reduction.

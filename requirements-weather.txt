@@ -1,0 +1,4 @@
+# Optional dependencies for regenerating results. The dashboard reads the saved CSVs.
+albumentations==2.0.8
+iterative-stratification==0.1.9
+matplotlib>=3.8
