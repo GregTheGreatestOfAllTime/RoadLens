@@ -2,6 +2,8 @@
 
 AI-based road damage detection and image-level damage scoring using YOLO11s and the India subset of RDD2022.
 
+**Joining the project?** Start with the [team handoff](docs/HANDOFF.md) for setup, a smoke test and open tasks. The [implementation plan](IMPLEMENTATION_PLAN.md) tracks progress by phase.
+
 > **Project status** — YOLO11s detection, image scoring and [GPS-linked video audits](docs/video_gps.md) are implemented. Segment scores are for inspection prioritisation. They have not been calibrated against crash outcomes.
 
 ## What this repository contains
