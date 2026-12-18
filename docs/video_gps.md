@@ -24,25 +24,43 @@ Sparse sampling, camera motion and occlusion can split or merge tracks.
 - `route_span_m` measures GPS path length within the segment. A partial span is flagged. Neither ranking corrects for unequal coverage. Inspect the annotated frames before drawing conclusions.
 - The map shows all mapped detection observations. A track can appear at several camera positions. GPS does not measure the defect's exact location.
 
-## Reproduce the real GPS check
+## Indian road samples
 
-Use the [KITTI raw data](https://www.cvlibs.net/datasets/kitti/raw_data.php)
-from Geiger, Lenz, Stiller and Urtasun. Obtain
-[synchronised drive 0001](https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_drive_0001/2011_09_26_drive_0001_sync.zip)
-under the dataset's terms and save it locally as `data/raw/drive0001.zip`.
+Source — [ThirdEye Labs Indian Road Driving Dataset](https://huggingface.co/datasets/addu1209/indian-road-dataset),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Save these two files
+in `data/raw/` with their original filenames (about 368 MB total).
+
+- [train-00000-of-00646.tar](https://huggingface.co/datasets/addu1209/indian-road-dataset/resolve/main/data/train-00000-of-00646.tar)
+- [gps_tracks.json](https://huggingface.co/datasets/addu1209/indian-road-dataset/resolve/main/gps/gps_tracks.json)
 
 ```bash
-python examples/kitti_drive.py data/raw/drive0001.zip data/processed/kitti
-python -m src.audit data/processed/kitti/drive.mp4 data/processed/kitti/gps.csv data/processed/check --interval 0.05 --tolerance 0.05
+python examples/india_drives.py
+python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-The converter uses left colour camera timestamps for the video and the OXTS
-clock for GPS. On the tested 11.04 s German drive, every one of 108 frames
-matched the original same-index coordinates. Maximum absolute offset was
-13.54 ms. The route covered 106.85 m. Five D44 box observations formed four
-tracks. The last 6.85 m ranked first but provides limited coverage. This
-checks alignment and data flow only. Field accuracy and priority agreement
-on Indian roads remain unverified.
+Select **Chandigarh** or **Delhi** in the sidebar. For command-line processing use
+a fresh output directory for each run.
+
+```bash
+python -m src.audit data/processed/chandigarh/drive.mp4 data/processed/chandigarh/gps.csv data/processed/chandigarh-report --interval 1 --tolerance 0.05
+python -m src.audit data/processed/delhi/drive.mp4 data/processed/delhi/gps.csv data/processed/delhi-report --interval 1 --tolerance 0.05
+```
+
+Each example uses consecutive JPEG frames from one clip re-encoded at the
+published one-frame-per-second cadence. The converter pairs the first frame
+with the first recorded fix for that clip and converts GPS milliseconds to
+elapsed seconds. It rejects missing frames or irregular GPS intervals.
+This verifies frame order and coordinate association under the assumed start
+alignment. The original video clock offset cannot be measured from the JPEGs.
+
+| Indian route | Frames matched | GPS distance | Segments including partial | Box observations | Estimated tracks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Chandigarh area | 60/60 | 706.1 m | 8 | 25 | 25 |
+| Delhi | 60/60 | 557.9 m | 6 | 36 | 29 |
+
+These urban examples exercise the pipeline. At 1 fps, tracking can miss repeated
+sightings. Damage accuracy, rural generalisation and priority agreement require
+separate validation. Retain the ThirdEye Labs credit and licence with exported material.
 
 ## Independent modules
 

@@ -15,21 +15,21 @@ st.caption("ROAD CONDITION AUDIT   /   YOLO11s   /   100 m segments")
 
 with st.sidebar:
     st.header("Audit a drive")
-    options = ["Upload files"]
-    if (base / "sample/sample.mp4").exists():
-        options.append("Synthetic GPS demo")
-    if (base / "kitti/drive.mp4").exists():
-        options.append("KITTI drive · Germany")
-    mode = st.radio("Input", options)
-    upload = mode == options[0]
-    synthetic = mode == "Synthetic GPS demo"
+    drives = {f"{city.title()} · India": base / city for city in ("chandigarh", "delhi")
+              if all((base / city / file).is_file() for file in ("drive.mp4", "gps.csv"))}
+    mode = st.radio("Input", [*drives, "Upload files"])
+    upload = mode == "Upload files"
     if upload:
         clip = st.file_uploader("Dashcam video", type=["mp4", "mov", "avi", "mkv"])
         fixes = st.file_uploader("GPS track", type=["csv"])
         st.caption("Required columns: timestamp, latitude, longitude")
-    start = st.text_input("GPS clock at video start", "0", help="Seconds or ISO 8601 with timezone")
-    interval = st.number_input("Sample every (seconds)", .05, 60., .25, .05)
-    tolerance = st.number_input("Maximum GPS mismatch (seconds)", 0., 30., .75, .05)
+        start = st.text_input("GPS clock at video start", "0", help="Seconds or ISO 8601 with timezone")
+        interval = st.number_input("Sample every (seconds)", .05, 60., .25, .05)
+        tolerance = st.number_input("Maximum GPS mismatch (seconds)", 0., 30., .75, .05)
+    else:
+        start, interval, tolerance = "0", 1., .05
+        st.caption("60 Indian dashcam frames at 1 fps with recorded GPS. First frame aligned to first fix.")
+        st.caption("[ThirdEye Labs](https://huggingface.co/datasets/addu1209/indian-road-dataset) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · reconstructed MP4")
     st.caption("Runs stay in data/processed. The map loads online tiles for the route area.")
     submit = st.button("Run audit", type="primary", width="stretch",
                        disabled=upload and (clip is None or fixes is None))
@@ -46,10 +46,10 @@ if submit:
             video.write_bytes(clip.getbuffer())
             gps.write_bytes(fixes.getbuffer())
         else:
-            video = base / ("sample/sample.mp4" if synthetic else "kitti/drive.mp4")
+            video = drives[mode] / "drive.mp4"
             gps = video.with_name("gps.csv")
         progress = st.progress(0, text="Extracting frames and matching GPS")
-        run(video, gps, out, interval, offset, tolerance, synthetic,
+        run(video, gps, out, interval, offset, tolerance, False,
             lambda p: progress.progress(p, text=f"Scoring frames · {p:.0%}"))
         progress.empty()
         st.session_state.result = (out, mode if not upload else clip.name)
@@ -61,7 +61,8 @@ if "result" not in st.session_state:
     st.subheader("From dashcam footage to inspection priorities")
     st.write("Choose a video and a GPS track in the sidebar, then run the audit.")
     st.code("timestamp,latitude,longitude\n0.10,12.98000,80.23000\n1.10,12.98019,80.23000", language="csv")
-    st.caption("For the local demo, run python examples/make_sample.py and refresh.")
+    if not drives:
+        st.caption("See docs/video_gps.md to prepare the Chandigarh and Delhi samples.")
     st.stop()
 
 out, source = st.session_state.result
@@ -70,8 +71,8 @@ segments = pd.read_csv(out / "segments.csv")
 hazards = pd.read_csv(out / "hazards.csv")
 matched = frames.segment_id.notna().sum()
 st.subheader(source)
-if source == "Synthetic GPS demo":
-    st.warning("Illustrative coordinates only. The notebook images come from unrelated locations.")
+if source in drives:
+    st.caption("ThirdEye Labs · CC BY 4.0 · Reconstructed 1 fps sequence with recorded GPS. Model predictions require review.")
 cols = st.columns(4)
 cols[0].metric("GPS matches", f"{matched} / {len(frames)}")
 cols[1].metric("Segments", len(segments))
