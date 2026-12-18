@@ -2,17 +2,34 @@
 
 AI-based road damage detection and image-level damage scoring using YOLO11s and the India subset of RDD2022.
 
-> **Project status:** Baseline detection and image-level scoring are implemented. GPS-based road-segment aggregation and calibrated risk prediction are future work.
+> **Project status** — YOLO11s detection, image scoring and [GPS-linked video audits](docs/video_gps.md) are implemented. Segment scores are for inspection prioritisation. They have not been calibrated against crash outcomes.
 
 ## What this repository contains
 
-- `models/best.pt`: trained YOLO11s checkpoint (add your checkpoint here).
+- `app.py` and `src/audit.py` provide the Streamlit dashboard and one-command video audit.
+- `src/video_gps.py` and `src/segment_report.py` support independent synchronisation and CSV reporting.
+
+- `models/best.pt`: trained YOLO11s checkpoint stored with Git LFS.
 - `src/predict.py`: run detection and calculate image-level scores.
 - `src/scoring.py`: reusable confidence-weighted scoring function.
 - `configs/class_weights.json`: configurable class severity weights.
 - `data/`: dataset instructions, class mapping and split image IDs (no original images).
 - `results/`: evaluation metrics and generated score tables.
 - `notebooks/`: training and evaluation notebook.
+
+## Run the dashboard
+
+Use a Python 3.11 environment with Git LFS installed. Run from the repository root.
+
+```bash
+git lfs pull
+python -m pip install -r requirements.txt
+python examples/make_sample.py
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Choose **Synthetic GPS demo** and **Run audit**, or upload a video and timestamped CSV.
+See [video inputs, tracking and validation](docs/video_gps.md) for real recordings.
 
 ## Dataset
 
@@ -95,7 +112,7 @@ The duplicate-check procedure was based on perceptual similarity checks within a
 - Image-level scores depend on model predictions and the chosen class weights.
 - Current scores do not account for physical damage area, road length, traffic exposure or environmental context.
 - RDD2022 annotations do not provide GPS coordinates or capture-sequence metadata in the XML files used here.
-- GPS-based geospatial aggregation, 100-metre road-segment scoring and maintenance prioritization are planned extensions.
+- Repeated views of one defect can influence multiple frame scores. Detection totals count observations, not unique defects.
 - Synthetic weather robustness experiments are planned; synthetic conditions are only proxies for real-world adverse weather.
 
 ## License and attribution
