@@ -1,0 +1,7 @@
+ultralytics
+torch
+torchvision
+pandas
+Pillow
+tqdm
+PyYAML
