@@ -36,3 +36,5 @@ The project used six labels:
 The split files in `splits/` list image IDs without file extensions. They preserve the existing experiment's assignments; they do not include image data or annotations.
 
 Recorded split sizes: 2,920 training, 373 validation and 371 test images (3,664 total).
+
+The ID lists were reconstructed using the notebook's five recorded duplicate pairs and its two seeded group splits. All 371 test IDs match the saved image scores, and the rerun reproduces all six validation AP50 values. See [reproduction details](../docs/weather.md). The original training dataframes were unavailable.

@@ -4,6 +4,8 @@ AI-based road damage detection and image-level damage scoring using YOLO11s and 
 
 **Joining the project?** Start with the [team handoff](docs/HANDOFF.md) for setup, a smoke test and open tasks. The [implementation plan](IMPLEMENTATION_PLAN.md) tracks progress by phase.
 
+**Weather evaluation** — Open the sidebar toggle for paired results on the same 373 labelled Indian images. See [methods and limitations](docs/weather.md) and [class-level results](results/weather/by_class.csv).
+
 > **Project status** — YOLO11s detection, image scoring and [GPS-linked video audits](docs/video_gps.md) are implemented. Segment scores are for inspection prioritisation. They have not been calibrated against crash outcomes.
 
 ## What this repository contains
@@ -67,7 +69,7 @@ Validation metrics from the recorded baseline:
 | Precision | 0.502 |
 | Recall | 0.403 |
 | mAP50 | 0.425 |
-| mAP50-95 | 0.192 |
+| mAP50-95 | 0.191 |
 
 These are validation results, not test-set metrics. Add your exact test evaluation metrics separately if/when available.
 
@@ -114,7 +116,7 @@ The duplicate-check procedure was based on perceptual similarity checks within a
 - Current scores do not account for physical damage area, road length, traffic exposure or environmental context.
 - RDD2022 annotations do not provide GPS coordinates or capture-sequence metadata in the XML files used here.
 - Repeated views of one defect can influence multiple frame scores. Detection totals count observations, not unique defects.
-- Synthetic weather robustness experiments are planned; synthetic conditions are only proxies for real-world adverse weather.
+- The [weather comparison](docs/weather.md) uses simulated conditions. Performance on real night, rain and fog recordings remains unverified.
 
 ## License and attribution
 
