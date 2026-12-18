@@ -30,6 +30,7 @@ Follow [Indian road samples](video_gps.md#indian-road-samples) for the two downl
 1. Select Chandigarh and run the audit. Expect 60 matched frames and eight segments, including a short final segment. Delhi has 60 matches and six segments.
 2. Toggle the ranking and inspect the highest-scoring annotated frame. The map plots observations. Several observations may represent one track.
 3. Export the CSVs. Follow a `track_id` in `hazards.csv` to its strongest `frame_id` in `audit.csv`, then use `segment_id` to find its rank in `segments.csv`.
+4. Rebuild the samples with `python examples/india_drives.py` if Panipat is missing. Review the [nighttime case](video_gps.md#panipat-night-review) before changing filtering rules. Compare false alarms and missed defects on independently reviewed clips.
 
 For a lightweight check without downloading footage, use the [synthetic timing fixture](video_gps.md#check-synchronisation-before-inference). Never report its coordinates as field results.
 
@@ -60,4 +61,4 @@ For a lightweight check without downloading footage, use the [synthetic timing f
 | 3 | Visibility field check | Review the [simulated weather results](weather.md) and independently label a real Indian low-visibility recording. Report field results separately. |
 | 4 | Submission evidence | Prepare the eight idea points and a two-minute demo. Include limitations and dataset credits. |
 
-The [baseline metrics](../results/validation_summary.json) cover 373 validation images. Keep them separate from GPS match counts and field accuracy. Neither built-in route establishes rural performance or crash-risk reduction.
+The [baseline metrics](../results/validation_summary.json) cover 373 validation images. Keep them separate from GPS match counts and field accuracy. The three built-in routes do not establish rural performance or crash-risk reduction.

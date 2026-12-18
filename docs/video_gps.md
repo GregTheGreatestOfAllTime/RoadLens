@@ -38,12 +38,13 @@ python examples/india_drives.py
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Select **Chandigarh** or **Delhi** in the sidebar. For command-line processing use
+Select **Chandigarh**, **Delhi** or **Panipat** in the sidebar. For command-line processing use
 a fresh output directory for each run.
 
 ```bash
 python -m src.audit data/processed/chandigarh/drive.mp4 data/processed/chandigarh/gps.csv data/processed/chandigarh-report --interval 1 --tolerance 0.05
 python -m src.audit data/processed/delhi/drive.mp4 data/processed/delhi/gps.csv data/processed/delhi-report --interval 1 --tolerance 0.05
+python -m src.audit data/processed/panipat/drive.mp4 data/processed/panipat/gps.csv data/processed/panipat-report --interval 1 --tolerance 0.05
 ```
 
 Each example uses consecutive JPEG frames from one clip re-encoded at the
@@ -57,10 +58,22 @@ alignment. The original video clock offset cannot be measured from the JPEGs.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Chandigarh area | 60/60 | 706.1 m | 8 | 25 | 25 |
 | Delhi | 60/60 | 557.9 m | 6 | 36 | 29 |
+| Panipat, Haryana at night | 60/60 | 552.3 m | 6 | 18 | 15 |
 
 These urban examples exercise the pipeline. At 1 fps, tracking can miss repeated
 sightings. Damage accuracy, rural generalisation and priority agreement require
 separate validation. Retain the ThirdEye Labs credit and licence with exported material.
+
+## Panipat night review
+
+The source contains two identical positions per timestamp. The converter keeps one fix per second and rejects conflicting coordinates. To inspect a suspected false positive, select segment `L001-S00001` and frame `frame_000000015`. Compare frames 14 and 16.
+
+| Prediction | Confidence | Score contribution | Review |
+| --- | ---: | ---: | --- |
+| D20 alligator cracking | 0.623 | 2.492 | Glare obscures the pavement. An interconnected crack pattern is difficult to verify. |
+| D44 white-line deterioration | 0.344 | 1.031 | The bright streak at the lower left may be a windshield reflection. |
+
+Using full-precision confidences, the two predictions contributed about 3.524 points, or 34% of this segment's 10.316 track score. Neither class appears in the adjacent sampled frames. At 1 fps a real defect may be visible only once, so this alone cannot establish a false alarm. Both observations remain in the baseline and require independent review.
 
 ## Independent modules
 

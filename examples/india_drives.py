@@ -1,4 +1,4 @@
-"""Reconstruct two 1 Hz Indian dashcam sequences from ThirdEye Labs (CC BY 4.0)."""
+"""Reconstruct 1 Hz Indian dashcam sequences from ThirdEye Labs (CC BY 4.0)."""
 import csv
 import json
 import tarfile
@@ -12,13 +12,24 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 CLIPS = {
     "chandigarh": "00263864-d94b-44c5-8eb9-4e51093e59f4",
     "delhi": "0031e84e-43d4-4457-b85b-d90163c7267e",
+    "panipat": "0016b97d-ddc3-4d5f-8e7f-414fd7240399",
 }
+
+
+def unique_fixes(points):
+    """Panipat has duplicate rows. Reject conflicting locations for the same time."""
+    fixes = {}
+    for point in points:
+        previous = fixes.setdefault(point["ts"], point)
+        if (previous["lat"], previous["lon"]) != (point["lat"], point["lon"]):
+            raise ValueError(f"Conflicting GPS locations at {point['ts']}")
+    return list(fixes.values())
 
 
 def convert(archive, fixes, city, clip):
     out = DATA / "processed" / city
     out.mkdir(parents=True, exist_ok=True)
-    points = fixes[clip]
+    points = unique_fixes(fixes[clip])
     frames = sorted(m.name for m in archive if m.name.startswith(clip + "_")
                     and m.name.endswith(".jpg"))
     if len(points) != 60 or frames != [f"{clip}_{i:04}.jpg" for i in range(60)]:

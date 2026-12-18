@@ -11,7 +11,7 @@ RoadLens turns dashcam footage and synchronised GPS data into a ranked list of r
 - [ ] Check the [official rules](https://coers.iitm.ac.in/road-safety-hackathon-2027/), data licences and attribution requirements.
 - [x] Set up the Python environment and [record working versions](docs/HANDOFF.md).
 - [x] Recover the 373-image Indian validation split from [RDD2022](https://doi.org/10.6084/m9.figshare.21431547.v1) and reproduce the baseline.
-- [x] Reconstruct the [Chandigarh and Delhi sequences](docs/video_gps.md#indian-road-samples) and match the supplied GPS rows assuming aligned starts.
+- [x] Reconstruct the [Chandigarh, Delhi and Panipat sequences](docs/video_gps.md#indian-road-samples) and match the supplied GPS rows assuming aligned starts.
 - [x] Run the repository's YOLO11s checkpoint and verify the six-class mapping.
 
 **Checkpoint** — A teammate can reproduce a detection and match a sample frame to its location.
@@ -47,7 +47,8 @@ RoadLens turns dashcam footage and synchronised GPS data into a ranked list of r
 - [x] Compare detections with 373 labelled Indian images. Report overall precision and recall and per-class average precision.
 - [ ] Manually review the demo route for double counting, GPS drift and missed hazards. Compare the top-ranked segments with a human review.
 - [x] Use [Albumentations](https://albumentations.ai/) to simulate darkness, fog and rain on the same images. Report changes separately from real-world performance.
-- [ ] Save representative failures and explain where manual inspection is necessary.
+- [x] Document the [Panipat nighttime review](docs/video_gps.md#panipat-night-review) and flag uncertain observations.
+- [ ] Evaluate false-positive filtering on independently reviewed Indian footage, including missed detections and changes in segment ranking.
 
 **Checkpoint** — Every performance claim has a measurement, sample size and stated limitation.
 
