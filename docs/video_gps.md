@@ -15,14 +15,10 @@ input crops, annotated JPEGs, reports and a map locally. The dashboard also
 retains uploaded files under `data/processed/`. Use a trusted local machine.
 
 The image score uses the existing weights and YOLO11s confidence threshold of 0.25.
-ByteTrack associates boxes separately for each class, using box overlap without
-confidence fusion. It resets on GPS leg changes and sampling gaps over 1.5 s.
-Sparse sampling, camera motion and occlusion can split or merge tracks.
-
-- `hazards.csv` contains the highest-confidence observation of each track, including provisional singletons.
-- `segments.csv` retains the original mean-based rank. The second ranking, `track_rank`, sorts the sum of one weighted score per mapped track. A track crossing a boundary contributes only to the segment of its strongest observation.
-- `route_span_m` measures GPS path length within the segment. A partial span is flagged. Neither ranking corrects for unequal coverage. Inspect the annotated frames before drawing conclusions.
-- The map shows all mapped detection observations. A track can appear at several camera positions. GPS does not measure the defect's exact location.
+The integrated audit chooses ByteTrack at two or more samples per second and uses
+appearance, position and GPS distance for slower sampling. See [evidence and priorities](reliability.md)
+for road mask setup, status definitions, maps and CSV fields. Use `priority_rank` for inspection.
+The independent modules still provide the basic frame-mean report.
 
 ## Indian road samples
 
@@ -38,7 +34,7 @@ python examples/india_drives.py
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Select **Chandigarh**, **Delhi** or **Panipat** in the sidebar. For command-line processing use
+Select **Faridabad**, **Gurugram**, **Chandigarh**, **Delhi** or **Panipat** in the sidebar. For command-line processing use
 a fresh output directory for each run.
 
 ```bash
@@ -53,6 +49,8 @@ with the first recorded fix for that clip and converts GPS milliseconds to
 elapsed seconds. It rejects missing frames or irregular GPS intervals.
 This verifies frame order and coordinate association under the assumed start
 alignment. The original video clock offset cannot be measured from the JPEGs.
+
+Historical results on `a1f80f3` are below. See the [current five-route comparison](reliability.md) for updated distances and tracks.
 
 | Indian route | Frames matched | GPS distance | Segments including partial | Box observations | Estimated tracks |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -73,7 +71,7 @@ The source contains two identical positions per timestamp. The converter keeps o
 | D20 alligator cracking | 0.623 | 2.492 | Glare obscures the pavement. An interconnected crack pattern is difficult to verify. |
 | D44 white-line deterioration | 0.344 | 1.031 | The bright streak at the lower left may be a windshield reflection. |
 
-Using full-precision confidences, the two predictions contributed about 3.524 points, or 34% of this segment's 10.316 track score. Neither class appears in the adjacent sampled frames. At 1 fps a real defect may be visible only once, so this alone cannot establish a false alarm. Both observations remain in the baseline and require independent review.
+Using full-precision confidences, the two predictions contributed about 3.524 points, or 34% of this segment's 10.316 track score. Neither class appears in the adjacent sampled frames. At 1 fps a real defect may be visible only once, so this alone cannot establish a false alarm. The current audit keeps D20 unverified and flags D44 for possible reflection. Both remain visible and neither contributes to inspection priority.
 
 ## Independent modules
 
@@ -139,5 +137,5 @@ Keep GPS files private. Map tile requests can reveal the viewed area.
 
 - Sample the first frame at or after each interval using presentation timestamps. Missing time slots do not duplicate frames.
 - Sort valid fixes, reject conflicting duplicates and prefer the earlier fix on ties. Beyond tolerance, keep the frame and score but leave location and segment blank. A consistent offset suggests checking the start time. Clock drift is not corrected automatically.
-- Accumulate great-circle distances along the complete GPS log starting at its first valid fix. Each gap over 3 seconds starts a new leg and resets distance. GPS jitter and short gaps can shift boundaries. Coordinates describe the camera position.
+- Accumulate great-circle distances along the complete GPS log starting at its first valid fix. Each gap over 3 seconds or unresolved jump starts a new leg and resets distance. The audit accumulates displacement from a fixed anchor once it reaches 5 metres. GPS jitter and short gaps can shift boundaries. Coordinates describe the camera position.
 - Average image scores within each sampled segment, including zeroes. Ties use segment ID. Short segments and slow traffic can skew comparisons. Review frame counts and evidence before prioritising work.

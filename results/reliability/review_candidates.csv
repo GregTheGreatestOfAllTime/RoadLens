@@ -1,0 +1,5 @@
+source_frame,predicted_class,confidence,x1,y1,x2,y2,review_reason,reviewer_label,reviewer_notes
+0019389a-f7aa-4696-bc89-5f8762fc4c77_0045.jpg,D40,0.414,702,911,871,985,Night glare near bottom edge,,
+0041845c-79d8-49b6-a7df-1f2cbbd79f9e_0030.jpg,D00,0.351,623,420,756,658,Painted crossing boundary,,
+004c8b8d-11af-44a9-9e61-a4e34e643006_0100.jpg,D20,0.394,208,549,672,786,Night streaks or pavement wear,,
+004c8b8d-11af-44a9-9e61-a4e34e643006_0130.jpg,D44,0.609,1094,552,1212,784,Faint line at night,,

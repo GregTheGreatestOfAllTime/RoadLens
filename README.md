@@ -31,9 +31,11 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-Upload an Indian road video and timestamped CSV, or [prepare the Chandigarh, Delhi and Panipat drives](docs/video_gps.md#indian-road-samples)
-and select **Run audit**. All three use recorded GPS from ThirdEye Labs.
-See the [Panipat night review](docs/video_gps.md#panipat-night-review) for two uncertain predictions that influence the ranking.
+Upload a dashcam video and GPS CSV or ThirdEye JSON, or [prepare the five Indian drives](docs/video_gps.md#indian-road-samples).
+For road masks, run `python -m examples.fetch_mask` before starting the dashboard.
+See the [five-route results, model pilot and review guide](docs/reliability.md) for reproduction steps.
+The dashboard separates repeated surface evidence from markings and uncertain sightings.
+The [Panipat example](docs/video_gps.md#panipat-night-review) illustrates two night detections excluded from priorities.
 
 ## Dataset
 

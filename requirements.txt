@@ -9,3 +9,4 @@ av>=12
 folium>=0.16
 lap>=0.5.12
 streamlit>=1.63
+onnxruntime>=1.17
