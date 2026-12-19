@@ -1,0 +1,261 @@
+{
+  "archive_sha256": "af6eb5dd8b627cbd329b670f6dd93e171ac435036331b7cb76c14e299d1b7873",
+  "config_sha256": "18189da4aa0d6bf6f20533f36ea363501cd36d617f1511a68b094ae37b42e656",
+  "model_checkpoint_sha256": {
+    "primary": "b224ec81351254d3b0fcbada6c1c9d0b122824f1437a100e8ea5e9a402011a24",
+    "rdd": "94945fc2d4fe22f6c846109030e90411d342fafd86e63c7ac0aa396e364dfc55",
+    "pothole": "8542745fa3e4f7ee0d03d8320443c6161747ba4658d2bbd770ee93abf7a7701a"
+  },
+  "split": "test",
+  "images": 371,
+  "selected_models": [
+    "primary",
+    "rdd",
+    "pothole"
+  ],
+  "iou_threshold": 0.4,
+  "confidence_thresholds": {
+    "primary": 0.2,
+    "rdd": 0.1,
+    "pothole": 0.28
+  },
+  "model_metrics": {
+    "primary": {
+      "confidence_threshold": 0.2,
+      "metrics": {
+        "precision": 0.5573997233748271,
+        "recall": 0.5088383838383839,
+        "f1": 0.5320132013201321,
+        "mAP50": 0.4149564420554757,
+        "mAP50_95": 0.17691631123110504,
+        "true_positives": 403,
+        "false_positives": 320,
+        "false_negatives": 389,
+        "ground_truth_support": 792,
+        "per_class": {
+          "D00": {
+            "support": 140,
+            "true_positives": 50,
+            "false_positives": 62,
+            "false_negatives": 90,
+            "precision": 0.44642857142857145,
+            "recall": 0.35714285714285715,
+            "mAP50": 0.3515254091825879,
+            "mAP50_95": 0.12853394720775352
+          },
+          "D01": {
+            "support": 14,
+            "true_positives": 2,
+            "false_positives": 11,
+            "false_negatives": 12,
+            "precision": 0.15384615384615385,
+            "recall": 0.14285714285714285,
+            "mAP50": 0.19715346534653466,
+            "mAP50_95": 0.08232260726072607
+          },
+          "D10": {
+            "support": 6,
+            "true_positives": 1,
+            "false_positives": 3,
+            "false_negatives": 5,
+            "precision": 0.25,
+            "recall": 0.16666666666666666,
+            "mAP50": 0.18165059485191498,
+            "mAP50_95": 0.05273470692612607
+          },
+          "D20": {
+            "support": 204,
+            "true_positives": 138,
+            "false_positives": 82,
+            "false_negatives": 66,
+            "precision": 0.6272727272727273,
+            "recall": 0.6764705882352942,
+            "mAP50": 0.7008122735273704,
+            "mAP50_95": 0.326288100779795
+          },
+          "D40": {
+            "support": 326,
+            "true_positives": 151,
+            "false_positives": 124,
+            "false_negatives": 175,
+            "precision": 0.5490909090909091,
+            "recall": 0.46319018404907975,
+            "mAP50": 0.4942111319319678,
+            "mAP50_95": 0.17653828479801387
+          },
+          "D44": {
+            "support": 102,
+            "true_positives": 61,
+            "false_positives": 38,
+            "false_negatives": 41,
+            "precision": 0.6161616161616161,
+            "recall": 0.5980392156862745,
+            "mAP50": 0.5643857774924788,
+            "mAP50_95": 0.29508022041421567
+          }
+        }
+      },
+      "inference_seconds": 54.30378335500063,
+      "milliseconds_per_image": 146.37138370620116
+    },
+    "rdd": {
+      "confidence_threshold": 0.1,
+      "metrics": {
+        "precision": 0.39731285988483683,
+        "recall": 0.3062130177514793,
+        "f1": 0.3458646616541353,
+        "mAP50": 0.3215823656062612,
+        "mAP50_95": 0.14857958871366658,
+        "true_positives": 207,
+        "false_positives": 314,
+        "false_negatives": 469,
+        "ground_truth_support": 676,
+        "per_class": {
+          "D00": {
+            "support": 140,
+            "true_positives": 61,
+            "false_positives": 69,
+            "false_negatives": 79,
+            "precision": 0.46923076923076923,
+            "recall": 0.4357142857142857,
+            "mAP50": 0.39843138892294844,
+            "mAP50_95": 0.1743630217098274
+          },
+          "D10": {
+            "support": 6,
+            "true_positives": 1,
+            "false_positives": 1,
+            "false_negatives": 5,
+            "precision": 0.5,
+            "recall": 0.16666666666666666,
+            "mAP50": 0.2220820103988421,
+            "mAP50_95": 0.10874496130931774
+          },
+          "D20": {
+            "support": 204,
+            "true_positives": 145,
+            "false_positives": 97,
+            "false_negatives": 59,
+            "precision": 0.5991735537190083,
+            "recall": 0.7107843137254902,
+            "mAP50": 0.665577638244072,
+            "mAP50_95": 0.31115555687253316
+          },
+          "D40": {
+            "support": 326,
+            "true_positives": 0,
+            "false_positives": 147,
+            "false_negatives": 326,
+            "precision": 0.0,
+            "recall": 0.0,
+            "mAP50": 0.0002384248591822681,
+            "mAP50_95": 5.4814962988051274e-05
+          }
+        }
+      },
+      "inference_seconds": 63.324780910999834,
+      "milliseconds_per_image": 170.68674099999956
+    },
+    "pothole": {
+      "confidence_threshold": 0.28,
+      "metrics": {
+        "precision": 0.7112462006079028,
+        "recall": 0.7177914110429447,
+        "f1": 0.7145038167938932,
+        "mAP50": 0.7719649282386118,
+        "mAP50_95": 0.44456436285033335,
+        "true_positives": 234,
+        "false_positives": 95,
+        "false_negatives": 92,
+        "ground_truth_support": 326,
+        "per_class": {
+          "D40": {
+            "support": 326,
+            "true_positives": 234,
+            "false_positives": 95,
+            "false_negatives": 92,
+            "precision": 0.7112462006079028,
+            "recall": 0.7177914110429447,
+            "mAP50": 0.7719649282386118,
+            "mAP50_95": 0.44456436285033335
+          }
+        }
+      },
+      "inference_seconds": 64.35888389699903,
+      "milliseconds_per_image": 173.47408058490305
+    }
+  },
+  "fused_metrics": {
+    "precision": 0.46877673224978617,
+    "recall": 0.6919191919191919,
+    "f1": 0.5588985211626721,
+    "mAP50": 0.42361009796131005,
+    "mAP50_95": 0.19792814709377468,
+    "true_positives": 548,
+    "false_positives": 621,
+    "false_negatives": 244,
+    "ground_truth_support": 792,
+    "per_class": {
+      "D00": {
+        "support": 140,
+        "true_positives": 71,
+        "false_positives": 109,
+        "false_negatives": 69,
+        "precision": 0.39444444444444443,
+        "recall": 0.5071428571428571,
+        "mAP50": 0.35918801236686504,
+        "mAP50_95": 0.1437327443275544
+      },
+      "D01": {
+        "support": 14,
+        "true_positives": 2,
+        "false_positives": 11,
+        "false_negatives": 12,
+        "precision": 0.15384615384615385,
+        "recall": 0.14285714285714285,
+        "mAP50": 0.19715346534653466,
+        "mAP50_95": 0.08232260726072607
+      },
+      "D10": {
+        "support": 6,
+        "true_positives": 1,
+        "false_positives": 4,
+        "false_negatives": 5,
+        "precision": 0.2,
+        "recall": 0.16666666666666666,
+        "mAP50": 0.19732478666024164,
+        "mAP50_95": 0.10744903382960469
+      },
+      "D20": {
+        "support": 204,
+        "true_positives": 167,
+        "false_positives": 129,
+        "false_negatives": 37,
+        "precision": 0.5641891891891891,
+        "recall": 0.8186274509803921,
+        "mAP50": 0.7186672065872569,
+        "mAP50_95": 0.338237301662428
+      },
+      "D40": {
+        "support": 326,
+        "true_positives": 246,
+        "false_positives": 330,
+        "false_negatives": 80,
+        "precision": 0.4270833333333333,
+        "recall": 0.754601226993865,
+        "mAP50": 0.5049413393144832,
+        "mAP50_95": 0.2207469750681193
+      },
+      "D44": {
+        "support": 102,
+        "true_positives": 61,
+        "false_positives": 38,
+        "false_negatives": 41,
+        "precision": 0.6161616161616161,
+        "recall": 0.5980392156862745,
+        "mAP50": 0.5643857774924788,
+        "mAP50_95": 0.29508022041421567
+      }
+    }
+  }
+}

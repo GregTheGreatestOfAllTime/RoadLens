@@ -76,6 +76,49 @@ Validation metrics from the recorded baseline:
 
 These are validation results, not test-set metrics. Add your exact test evaluation metrics separately if/when available.
 
+## Detector architecture (Stages 1–5)
+
+`src/detectors/` provides a canonical detection type, a detector interface, YOLO11s, RDD2022 YOLOv8s, specialist pothole detection and instance-segmentation adapters, a name-based model registry, and class-aware box fusion. Fusion matches same-class boxes by IoU, keeps each source confidence separately, and uses the primary model's confidence when it participates; it does not compare confidence scores across models. `FusedDetector.predict_with_individuals()` exposes each model's independent predictions alongside the fused output. Fusion has independent per-model confidence thresholds, so validation tuning does not alter the standalone adapters' defaults. Validation selected `primary`, `rdd` and `pothole`, IoU 0.40, and confidence thresholds 0.20, 0.10 and 0.28 respectively. The original YOLO11 image/video entry points remain available as a fallback.
+
+On the 373-image validation split (779 labeled objects), primary-only scored mAP50 0.4241 and mAP50-95 0.1756. The validation-selected fused system scored mAP50 0.4317 and mAP50-95 0.1862. Per-class support and metrics, independent model results and threshold sweeps are saved in `results/benchmarks/fusion/validation_selection.json`; per-image predictions are saved in the corresponding prediction files in that directory. These settings were selected using validation only.
+
+The one-time evaluation on the held-out test split (371 images, 792 labeled objects) scored:
+
+| Model | Precision | Recall | mAP50 | mAP50-95 |
+|---|---:|---:|---:|---:|
+| YOLO11 primary | 0.5574 | 0.5088 | 0.4150 | 0.1769 |
+| RDD2022 (four shared classes) | 0.3973 | 0.3062 | 0.3216 | 0.1486 |
+| Specialist pothole (D40 only) | 0.7112 | 0.7178 | 0.7720 | 0.4446 |
+| Fused | 0.4688 | 0.6919 | 0.4236 | 0.1979 |
+
+Fusion increased recall and mAP50-95 overall, but the D40 operating point has a substantial false-positive trade-off: 330 false positives and 80 false negatives, compared with primary-only's 124 false positives and 175 false negatives. RDD's standalone D40 result was 0 true positives and 147 false positives at its selected threshold. Do not interpret the aggregate gain as evidence that each source improves every class. Full per-class metrics and preserved predictions are in `results/benchmarks/fusion/test_metrics.json` and the adjacent prediction files.
+
+The segmentation model is registered with `pothole -> D40` but remains disabled by default (`use_pothole_segmentation: false`) while its small held-out evaluation is below a production-quality bar. If enabled, its masks are attached only to matched D40 detections and do not alter detection confidence or model-agreement counts. The RDD model maps longitudinal crack, transverse crack, alligator crack, and pothole to D00, D10, D20, and D40; it does not emit D01 or D44. The specialist models map their verified `pothole` class to D40. Checkpoint sources, revisions, hashes, architecture, and licensing status are documented in the corresponding model directories.
+
+Independent predictions are saved in `results/benchmarks/rdd2022_yolov8s/sample_predictions.json` and `results/benchmarks/pothole-yolov8m/sample_predictions.json`; regenerate them with `python -m examples.benchmark_detectors` and `python -m examples.benchmark_pothole`. `python -m examples.benchmark_pothole_thresholds` reproduces the Stage 3 threshold sweep (4 detections at 0.05, 1 at 0.10, and none at 0.20 or 0.28; the configured default remains 0.28). The Stage 4 held-out mask evaluation and manually screened clean-road negatives are recorded in `results/benchmarks/pothole-yolov8s-segmentation/evaluation.json`; regenerate them with `python -m examples.benchmark_pothole_segmentation`. The six RoadLens sample images have no authoritative pothole labels, so their visual screening is not treated as ground truth. The model card's published validation mAP is not a RoadLens result.
+
+### Stage 5 evaluation workflow
+
+The fusion evaluator uses the saved train, validation and test manifests and the labeled archive described in [`data/README.md`](data/README.md). Run validation selection first:
+
+```bash
+python -m examples.evaluate_fusion \
+  --archive /path/to/india-road-damage.zip \
+  --split validation \
+  --device cpu
+```
+
+Train metrics are reported but do not select settings. Per-model confidence thresholds are selected by validation micro-F1 at box IoU 0.50; model membership and the fusion IoU threshold are selected by validation mAP50-95. YOLO11, RDD2022 and the specialist pothole detector are also evaluated independently. The script saves per-image individual and fused predictions, class-level metrics, false positives/negatives, checkpoint hashes and inference latency under `results/benchmarks/fusion/`. It updates `configs/detectors.json` and writes `validation_freeze.json` only after a successful validation run. The test command verifies the archive, configuration, model checkpoints and test-manifest hashes against that freeze before opening test annotations, then writes a one-time evaluation marker:
+
+```bash
+python -m examples.evaluate_fusion \
+  --archive /path/to/india-road-damage.zip \
+  --split test \
+  --device cpu
+```
+
+The test partition must not be used to adjust thresholds or fusion configuration. The segmentation model and Retinexformer are not part of this fusion evaluation.
+
 ## Scoring methodology
 
 For each detected object:

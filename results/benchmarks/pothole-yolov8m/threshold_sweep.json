@@ -1,0 +1,281 @@
+{
+  "benchmark": "Stage 3 independent threshold sweep; six existing sample images",
+  "ground_truth_available": false,
+  "visual_assessment_note": "Visual screening found three images with no apparent pothole and three with ambiguous patches/shadows. These are screening notes, not annotation ground truth; no accuracy or false-positive rate is inferred.",
+  "model": {
+    "source_repo": "Harisanth/Pothole-Finetuned-YOLOv8",
+    "source_revision": "30a4d21de50998dbfa7cc79abb0d7a0d4aa71a4d",
+    "checkpoint": "models/pothole-yolov8m/best.pt",
+    "checkpoint_sha256": "8542745fa3e4f7ee0d03d8320443c6161747ba4658d2bbd770ee93abf7a7701a",
+    "configured_default_confidence_threshold": 0.28,
+    "class_mapping": {
+      "pothole": "D40"
+    }
+  },
+  "runtime": {
+    "python": "3.12.15",
+    "torch": "2.16.0",
+    "ultralytics": "8.4.246",
+    "device": "cpu",
+    "imgsz": 640
+  },
+  "thresholds": {
+    "0.05": {
+      "detections": 4,
+      "images_with_detections": 3,
+      "inference_ms_mean": 814.264,
+      "per_image": [
+        {
+          "image": "sample_images/India_000004.jpg",
+          "visual_assessment": "ambiguous shadowed road patch; excluded from negative cohort",
+          "inference_ms": 1392.184,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000006.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 1054.813,
+          "detections": [
+            {
+              "class_name": "D40",
+              "confidence": 0.07817071676254272,
+              "bbox_xyxy": [
+                181.6448211669922,
+                625.6220092773438,
+                295.0095520019531,
+                694.250732421875
+              ],
+              "model_sources": [
+                "pothole"
+              ],
+              "model_confidences": {
+                "pothole": 0.07817071676254272
+              }
+            }
+          ]
+        },
+        {
+          "image": "sample_images/India_000008.jpg",
+          "visual_assessment": "possible road-edge defect; not ground-truth labeled",
+          "inference_ms": 676.437,
+          "detections": [
+            {
+              "class_name": "D40",
+              "confidence": 0.14026913046836853,
+              "bbox_xyxy": [
+                482.0864562988281,
+                547.892822265625,
+                720.0,
+                717.8690795898438
+              ],
+              "model_sources": [
+                "pothole"
+              ],
+              "model_confidences": {
+                "pothole": 0.14026913046836853
+              }
+            }
+          ]
+        },
+        {
+          "image": "sample_images/India_000009.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 683.554,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000013.jpg",
+          "visual_assessment": "possible pavement patch; not ground-truth labeled",
+          "inference_ms": 924.901,
+          "detections": [
+            {
+              "class_name": "D40",
+              "confidence": 0.0881536602973938,
+              "bbox_xyxy": [
+                506.8843078613281,
+                506.9512023925781,
+                566.4090576171875,
+                550.5360107421875
+              ],
+              "model_sources": [
+                "pothole"
+              ],
+              "model_confidences": {
+                "pothole": 0.0881536602973938
+              }
+            },
+            {
+              "class_name": "D40",
+              "confidence": 0.08742138743400574,
+              "bbox_xyxy": [
+                506.5502624511719,
+                496.9745788574219,
+                638.6450805664062,
+                565.1181640625
+              ],
+              "model_sources": [
+                "pothole"
+              ],
+              "model_confidences": {
+                "pothole": 0.08742138743400574
+              }
+            }
+          ]
+        },
+        {
+          "image": "sample_images/India_000015.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 153.695,
+          "detections": []
+        }
+      ]
+    },
+    "0.1": {
+      "detections": 1,
+      "images_with_detections": 1,
+      "inference_ms_mean": 160.762,
+      "per_image": [
+        {
+          "image": "sample_images/India_000004.jpg",
+          "visual_assessment": "ambiguous shadowed road patch; excluded from negative cohort",
+          "inference_ms": 147.825,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000006.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 158.036,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000008.jpg",
+          "visual_assessment": "possible road-edge defect; not ground-truth labeled",
+          "inference_ms": 153.951,
+          "detections": [
+            {
+              "class_name": "D40",
+              "confidence": 0.14026913046836853,
+              "bbox_xyxy": [
+                482.0864562988281,
+                547.892822265625,
+                720.0,
+                717.8690795898438
+              ],
+              "model_sources": [
+                "pothole"
+              ],
+              "model_confidences": {
+                "pothole": 0.14026913046836853
+              }
+            }
+          ]
+        },
+        {
+          "image": "sample_images/India_000009.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 159.387,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000013.jpg",
+          "visual_assessment": "possible pavement patch; not ground-truth labeled",
+          "inference_ms": 172.595,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000015.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 172.779,
+          "detections": []
+        }
+      ]
+    },
+    "0.2": {
+      "detections": 0,
+      "images_with_detections": 0,
+      "inference_ms_mean": 149.689,
+      "per_image": [
+        {
+          "image": "sample_images/India_000004.jpg",
+          "visual_assessment": "ambiguous shadowed road patch; excluded from negative cohort",
+          "inference_ms": 167.549,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000006.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 158.285,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000008.jpg",
+          "visual_assessment": "possible road-edge defect; not ground-truth labeled",
+          "inference_ms": 150.948,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000009.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 129.589,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000013.jpg",
+          "visual_assessment": "possible pavement patch; not ground-truth labeled",
+          "inference_ms": 139.869,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000015.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 151.892,
+          "detections": []
+        }
+      ]
+    },
+    "0.28": {
+      "detections": 0,
+      "images_with_detections": 0,
+      "inference_ms_mean": 139.253,
+      "per_image": [
+        {
+          "image": "sample_images/India_000004.jpg",
+          "visual_assessment": "ambiguous shadowed road patch; excluded from negative cohort",
+          "inference_ms": 141.612,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000006.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 150.351,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000008.jpg",
+          "visual_assessment": "possible road-edge defect; not ground-truth labeled",
+          "inference_ms": 134.326,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000009.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 138.144,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000013.jpg",
+          "visual_assessment": "possible pavement patch; not ground-truth labeled",
+          "inference_ms": 135.786,
+          "detections": []
+        },
+        {
+          "image": "sample_images/India_000015.jpg",
+          "visual_assessment": "no pothole visually apparent; screened negative",
+          "inference_ms": 135.299,
+          "detections": []
+        }
+      ]
+    }
+  },
+  "configuration_default_after_sweep": 0.28
+}

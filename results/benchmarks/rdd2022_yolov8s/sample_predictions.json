@@ -1,0 +1,353 @@
+{
+  "benchmark": "independent detections; no fusion; sample images are not an evaluation set",
+  "device": "cpu",
+  "imgsz": 640,
+  "runtime": {
+    "python": "3.12.15",
+    "torch": "2.16.0",
+    "ultralytics": "8.4.246"
+  },
+  "models": {
+    "primary": {
+      "checkpoint": "models/best.pt",
+      "checkpoint_sha256": "b224ec81351254d3b0fcbada6c1c9d0b122824f1437a100e8ea5e9a402011a24",
+      "architecture": "YOLO11s",
+      "source_names": {
+        "0": "D00",
+        "1": "D01",
+        "2": "D10",
+        "3": "D20",
+        "4": "D40",
+        "5": "D44"
+      },
+      "class_mapping": {
+        "D00": "D00",
+        "D01": "D01",
+        "D10": "D10",
+        "D20": "D20",
+        "D40": "D40",
+        "D44": "D44"
+      },
+      "confidence_threshold": 0.25
+    },
+    "rdd": {
+      "source_repo": "dronefreak/rdd2022-yolov8s",
+      "source_revision": "9d1f0f8ed5c37c4a891bea0c6b1c59fd82e59691",
+      "checkpoint": "models/rdd2022-yolov8s/best.pt",
+      "checkpoint_sha256": "94945fc2d4fe22f6c846109030e90411d342fafd86e63c7ac0aa396e364dfc55",
+      "architecture": "Ultralytics YOLOv8s",
+      "source_names": {
+        "0": "longitudinal_crack",
+        "1": "transverse_crack",
+        "2": "alligator_crack",
+        "3": "pothole"
+      },
+      "class_mapping": {
+        "longitudinal_crack": "D00",
+        "transverse_crack": "D10",
+        "alligator_crack": "D20",
+        "pothole": "D40"
+      },
+      "confidence_threshold": 0.25
+    }
+  },
+  "summary": {
+    "primary": {
+      "confidence_threshold": 0.25,
+      "images": 6,
+      "detections": 6,
+      "class_counts": {
+        "D00": 2,
+        "D20": 2,
+        "D44": 2
+      },
+      "inference_ms": [
+        225.74,
+        125.017,
+        119.125,
+        123.914,
+        121.791,
+        115.944
+      ],
+      "mean_inference_ms": 138.588
+    },
+    "rdd": {
+      "confidence_threshold": 0.25,
+      "images": 6,
+      "detections": 3,
+      "class_counts": {
+        "D00": 1,
+        "D20": 1,
+        "D40": 1
+      },
+      "inference_ms": [
+        201.907,
+        148.168,
+        134.478,
+        137.949,
+        132.734,
+        126.53
+      ],
+      "mean_inference_ms": 146.961
+    }
+  },
+  "images": [
+    {
+      "image": "sample_images/India_000004.jpg",
+      "sha256": "3d0fb361610b3664c1028d2271809ceb3d5b8daa0fd6828e55b6cd98520a6012",
+      "width": 720,
+      "height": 720,
+      "predictions": {
+        "primary": [
+          {
+            "class_id": 5,
+            "class_name": "D44",
+            "confidence": 0.7497335076332092,
+            "bbox_xyxy": [
+              273.4093322753906,
+              520.5997314453125,
+              345.4599914550781,
+              626.6724853515625
+            ],
+            "mask": null,
+            "model_sources": [
+              "primary"
+            ],
+            "model_confidences": {
+              "primary": 0.7497335076332092
+            },
+            "track_id": null,
+            "visibility_status": "unknown",
+            "review_status": "unreviewed"
+          }
+        ],
+        "rdd": [
+          {
+            "class_id": 4,
+            "class_name": "D40",
+            "confidence": 0.2598094046115875,
+            "bbox_xyxy": [
+              275.5293884277344,
+              520.8341674804688,
+              346.0713806152344,
+              626.1746215820312
+            ],
+            "mask": null,
+            "model_sources": [
+              "rdd"
+            ],
+            "model_confidences": {
+              "rdd": 0.2598094046115875
+            },
+            "track_id": null,
+            "visibility_status": "unknown",
+            "review_status": "unreviewed"
+          }
+        ]
+      }
+    },
+    {
+      "image": "sample_images/India_000006.jpg",
+      "sha256": "70a57c4ebf31f39722c64c81509aa57d8dc3305e1faf59a5e0e71ebe1f57c6c3",
+      "width": 720,
+      "height": 720,
+      "predictions": {
+        "primary": [
+          {
+            "class_id": 0,
+            "class_name": "D00",
+            "confidence": 0.5703408122062683,
+            "bbox_xyxy": [
+              76.0410385131836,
+              421.4445495605469,
+              351.1982421875,
+              631.0501098632812
+            ],
+            "mask": null,
+            "model_sources": [
+              "primary"
+            ],
+            "model_confidences": {
+              "primary": 0.5703408122062683
+            },
+            "track_id": null,
+            "visibility_status": "unknown",
+            "review_status": "unreviewed"
+          },
+          {
+            "class_id": 0,
+            "class_name": "D00",
+            "confidence": 0.3572954833507538,
+            "bbox_xyxy": [
+              0.0,
+              483.6773376464844,
+              269.98297119140625,
+              687.2235107421875
+            ],
+            "mask": null,
+            "model_sources": [
+              "primary"
+            ],
+            "model_confidences": {
+              "primary": 0.3572954833507538
+            },
+            "track_id": null,
+            "visibility_status": "unknown",
+            "review_status": "unreviewed"
+          }
+        ],
+        "rdd": [
+          {
+            "class_id": 0,
+            "class_name": "D00",
+            "confidence": 0.5888981223106384,
+            "bbox_xyxy": [
+              2.6300582885742188,
+              437.8092041015625,
+              345.1988830566406,
+              717.948974609375
+            ],
+            "mask": null,
+            "model_sources": [
+              "rdd"
+            ],
+            "model_confidences": {
+              "rdd": 0.5888981223106384
+            },
+            "track_id": null,
+            "visibility_status": "unknown",
+            "review_status": "unreviewed"
+          }
+        ]
+      }
+    },
+    {
+      "image": "sample_images/India_000008.jpg",
+      "sha256": "473b4c58c7fb42c2664eb6a56d5ad5e784b35bd261534f1f8ef4a76e204d481a",
+      "width": 720,
+      "height": 720,
+      "predictions": {
+        "primary": [
+          {
+            "class_id": 3,
+            "class_name": "D20",
+            "confidence": 0.3782268166542053,
+            "bbox_xyxy": [
+              518.8246459960938,
+              564.3590698242188,
+              682.5731201171875,
+              713.67919921875
+            ],
+            "mask": null,
+            "model_sources": [
+              "primary"
+            ],
+            "model_confidences": {
+              "primary": 0.3782268166542053
+            },
+            "track_id": null,
+            "visibility_status": "unknown",
+            "review_status": "unreviewed"
+          }
+        ],
+        "rdd": []
+      }
+    },
+    {
+      "image": "sample_images/India_000009.jpg",
+      "sha256": "3ff7627ea1b09044c838e6a8f64367d8800d65079040577c8eab2fa51d95c51f",
+      "width": 720,
+      "height": 720,
+      "predictions": {
+        "primary": [
+          {
+            "class_id": 3,
+            "class_name": "D20",
+            "confidence": 0.7233178615570068,
+            "bbox_xyxy": [
+              273.919921875,
+              472.09912109375,
+              688.5647583007812,
+              661.9052734375
+            ],
+            "mask": null,
+            "model_sources": [
+              "primary"
+            ],
+            "model_confidences": {
+              "primary": 0.7233178615570068
+            },
+            "track_id": null,
+            "visibility_status": "unknown",
+            "review_status": "unreviewed"
+          }
+        ],
+        "rdd": [
+          {
+            "class_id": 3,
+            "class_name": "D20",
+            "confidence": 0.6845275163650513,
+            "bbox_xyxy": [
+              284.1282043457031,
+              471.5128173828125,
+              693.533935546875,
+              664.5546875
+            ],
+            "mask": null,
+            "model_sources": [
+              "rdd"
+            ],
+            "model_confidences": {
+              "rdd": 0.6845275163650513
+            },
+            "track_id": null,
+            "visibility_status": "unknown",
+            "review_status": "unreviewed"
+          }
+        ]
+      }
+    },
+    {
+      "image": "sample_images/India_000013.jpg",
+      "sha256": "7cc950071a1a5ae8afb63c545c3dccc465a085d3441f12996c4cfc2131e1f149",
+      "width": 720,
+      "height": 720,
+      "predictions": {
+        "primary": [
+          {
+            "class_id": 5,
+            "class_name": "D44",
+            "confidence": 0.3807285726070404,
+            "bbox_xyxy": [
+              553.2081298828125,
+              504.18353271484375,
+              614.1576538085938,
+              562.208251953125
+            ],
+            "mask": null,
+            "model_sources": [
+              "primary"
+            ],
+            "model_confidences": {
+              "primary": 0.3807285726070404
+            },
+            "track_id": null,
+            "visibility_status": "unknown",
+            "review_status": "unreviewed"
+          }
+        ],
+        "rdd": []
+      }
+    },
+    {
+      "image": "sample_images/India_000015.jpg",
+      "sha256": "52c8e45f0863cf1d589ff8e272bd2d4a9812f71b16df10e76c971185a8a5efd6",
+      "width": 720,
+      "height": 720,
+      "predictions": {
+        "primary": [],
+        "rdd": []
+      }
+    }
+  ]
+}

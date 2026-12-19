@@ -1,0 +1,65 @@
+{
+  "switches": {
+    "use_primary_detector": true,
+    "use_rdd_detector": true,
+    "use_pothole_detector": true,
+    "use_pothole_segmentation": false,
+    "use_retinexformer": false
+  },
+  "fusion": {
+    "models": [
+      "primary",
+      "rdd",
+      "pothole"
+    ],
+    "iou_threshold": 0.4,
+    "confidence_thresholds": {
+      "primary": 0.2,
+      "rdd": 0.1,
+      "pothole": 0.28
+    }
+  },
+  "models": {
+    "primary": {
+      "checkpoint": "models/best.pt",
+      "confidence_threshold": 0.25,
+      "class_mapping": {
+        "D00": "D00",
+        "D01": "D01",
+        "D10": "D10",
+        "D20": "D20",
+        "D40": "D40",
+        "D44": "D44"
+      }
+    },
+    "rdd": {
+      "checkpoint": "models/rdd2022-yolov8s/best.pt",
+      "confidence_threshold": 0.25,
+      "class_mapping": {
+        "longitudinal_crack": "D00",
+        "transverse_crack": "D10",
+        "alligator_crack": "D20",
+        "pothole": "D40"
+      }
+    },
+    "pothole": {
+      "checkpoint": "models/pothole-yolov8m/best.pt",
+      "confidence_threshold": 0.28,
+      "class_mapping": {
+        "pothole": "D40"
+      }
+    },
+    "pothole_segmentation": {
+      "checkpoint": "models/pothole-yolov8s-segmentation/best.pt",
+      "confidence_threshold": 0.25,
+      "class_mapping": {
+        "pothole": "D40"
+      }
+    },
+    "retinexformer": {
+      "checkpoint": null,
+      "confidence_threshold": null,
+      "class_mapping": {}
+    }
+  }
+}

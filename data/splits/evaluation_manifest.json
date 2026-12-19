@@ -1,0 +1,9 @@
+{
+  "dataset_archive_sha256": "af6eb5dd8b627cbd329b670f6dd93e171ac435036331b7cb76c14e299d1b7873",
+  "dataset_mirror": "Kaggle: musfequa/india-road-damage, version 1",
+  "split_manifest_sha256": {
+    "train": "6736eed5a2470a9aff28881fdab57c061d5517aea04204094b35df1c95f12337",
+    "val": "d91cc9730dfd458804d28b11229999e78f3957feb6974dd57c9daf16bd9e92c2",
+    "test": "4ae76bed758a28d49545937588c5e3e5ff995b277ae809a40c8ec191733b8cee"
+  }
+}

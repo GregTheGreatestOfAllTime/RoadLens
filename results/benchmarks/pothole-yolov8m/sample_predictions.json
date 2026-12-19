@@ -1,0 +1,139 @@
+{
+  "benchmark": "independent specialist inference; no fusion; smoke set only",
+  "evaluation_set": {
+    "name": "six existing RoadLens sample images",
+    "images": 6,
+    "ground_truth_available": false,
+    "additional_categories_available": false,
+    "additional_categories_checked": [
+      "close-up potholes",
+      "street-level potholes",
+      "ordinary roads without potholes",
+      "road patches",
+      "manholes",
+      "shadows"
+    ],
+    "false_positives_on_negative_examples": null,
+    "note": "No separate categorized pothole evaluation images or labels were present in the local repository."
+  },
+  "runtime": {
+    "python": "3.12.15",
+    "torch": "2.16.0",
+    "ultralytics": "8.4.246",
+    "huggingface_hub": "0.36.2",
+    "device": "cpu",
+    "imgsz": 640
+  },
+  "model": {
+    "source_repo": "Harisanth/Pothole-Finetuned-YOLOv8",
+    "source_revision": "30a4d21de50998dbfa7cc79abb0d7a0d4aa71a4d",
+    "checkpoint": "models/pothole-yolov8m/best.pt",
+    "checkpoint_sha256": "8542745fa3e4f7ee0d03d8320443c6161747ba4658d2bbd770ee93abf7a7701a",
+    "hub_license_metadata": "MIT",
+    "license_note": "The Hub reports MIT, but the repository listing has no LICENSE file; the model card says as-is for research and commercial use. Verify licensing with the publisher before redistribution.",
+    "advertised_architecture": "YOLOv8m",
+    "actual_task": "detect",
+    "actual_names": {
+      "0": "pothole"
+    },
+    "actual_architecture": {
+      "ultralytics_model_class": "DetectionModel",
+      "yaml_blocks": [
+        "C2f",
+        "Concat",
+        "Conv",
+        "Detect",
+        "SPPF",
+        "nn.Upsample"
+      ],
+      "parameter_count": 11135987,
+      "depth_multiple": 0.33,
+      "width_multiple": 0.5
+    },
+    "class_mapping": {
+      "pothole": "D40"
+    },
+    "confidence_threshold": 0.28,
+    "iou_threshold": 0.5
+  },
+  "summary": {
+    "images": 6,
+    "detections": 0,
+    "confidence_distribution": {
+      "count": 0,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "mean": null
+    },
+    "inference_ms_distribution": {
+      "count": 6,
+      "min": 157.858,
+      "q1": 158.71125,
+      "median": 159.5805,
+      "q3": 160.38075,
+      "max": 273.773,
+      "mean": 178.310167
+    },
+    "per_image_detection_counts": {
+      "sample_images/India_000004.jpg": 0,
+      "sample_images/India_000006.jpg": 0,
+      "sample_images/India_000008.jpg": 0,
+      "sample_images/India_000009.jpg": 0,
+      "sample_images/India_000013.jpg": 0,
+      "sample_images/India_000015.jpg": 0
+    }
+  },
+  "images": [
+    {
+      "image": "sample_images/India_000004.jpg",
+      "sha256": "3d0fb361610b3664c1028d2271809ceb3d5b8daa0fd6828e55b6cd98520a6012",
+      "width": 720,
+      "height": 720,
+      "inference_ms": 273.773,
+      "detections": []
+    },
+    {
+      "image": "sample_images/India_000006.jpg",
+      "sha256": "70a57c4ebf31f39722c64c81509aa57d8dc3305e1faf59a5e0e71ebe1f57c6c3",
+      "width": 720,
+      "height": 720,
+      "inference_ms": 158.533,
+      "detections": []
+    },
+    {
+      "image": "sample_images/India_000008.jpg",
+      "sha256": "473b4c58c7fb42c2664eb6a56d5ad5e784b35bd261534f1f8ef4a76e204d481a",
+      "width": 720,
+      "height": 720,
+      "inference_ms": 160.536,
+      "detections": []
+    },
+    {
+      "image": "sample_images/India_000009.jpg",
+      "sha256": "3ff7627ea1b09044c838e6a8f64367d8800d65079040577c8eab2fa51d95c51f",
+      "width": 720,
+      "height": 720,
+      "inference_ms": 159.915,
+      "detections": []
+    },
+    {
+      "image": "sample_images/India_000013.jpg",
+      "sha256": "7cc950071a1a5ae8afb63c545c3dccc465a085d3441f12996c4cfc2131e1f149",
+      "width": 720,
+      "height": 720,
+      "inference_ms": 157.858,
+      "detections": []
+    },
+    {
+      "image": "sample_images/India_000015.jpg",
+      "sha256": "52c8e45f0863cf1d589ff8e272bd2d4a9812f71b16df10e76c971185a8a5efd6",
+      "width": 720,
+      "height": 720,
+      "inference_ms": 159.246,
+      "detections": []
+    }
+  ]
+}
