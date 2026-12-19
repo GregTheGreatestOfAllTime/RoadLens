@@ -1,0 +1,6 @@
+city,frames,matched,distance_m,boxes,tracks,confirmed,unverified,duplicate,rejected,surface_tracks,segments,prioritized,baseline_tracks,baseline_boxes,baseline_m
+faridabad,180,180,1309.569,119,63,9,52,56,2,1,14,1,59,119,1315.513
+gurugram,60,58,520.206,34,31,1,29,3,1,1,6,1,32,34,520.206
+chandigarh,60,60,706.068,25,21,2,19,4,0,0,8,0,25,25,706.068
+delhi,60,60,557.898,36,29,3,24,7,2,3,6,2,29,36,557.898
+panipat,60,60,552.249,18,14,0,13,3,2,0,6,0,15,18,552.258

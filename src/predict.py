@@ -1,5 +1,6 @@
 """Run YOLO inference and calculate image-level road damage scores."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -81,6 +82,7 @@ def main():
         row = {
             "image_id": image_path.stem,
             "image_path": str(image_path),
+            "image_sha256": hashlib.sha256(image_path.read_bytes()).hexdigest(),
             "damage_score": scores["damage_score"],
             "total_detections": scores["total_detections"],
         }
