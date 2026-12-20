@@ -11,6 +11,8 @@ python -m examples.inspection_demo
 
 Open [the dashboard](http://127.0.0.1:8518) or [the interactive API contract](http://127.0.0.1:8010/docs).
 
+For video and GPX uploads, install the full requirements and model files. See the [inspection workflow](docs/inspection_app.md#inspect-a-recording) and [integration review](docs/final_integration.md).
+
 **Joining the project?** Start with the [team handoff](docs/HANDOFF.md) for setup, a smoke test and open tasks. The [implementation plan](IMPLEMENTATION_PLAN.md) tracks progress by phase.
 
 **Weather evaluation** — Open the sidebar toggle for paired results on the same 373 labelled Indian images. See [methods and limitations](docs/weather.md) and [class-level results](results/weather/by_class.csv).

@@ -70,7 +70,7 @@ def seed(app, root):
 
 def main():
     root = HOME / "demo-evidence"
-    app = create_app(HOME / "demo.sqlite3", root)
+    app = create_app(HOME / "demo-v2.sqlite3", root)
     seed(app, root)
     port = int(os.getenv("ROADLENS_DEMO_PORT", "8010"))
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port))
@@ -80,7 +80,7 @@ def main():
         if not thread.is_alive():
             raise SystemExit("API failed to start. Check ROADLENS_DEMO_PORT.")
         time.sleep(.05)
-    env = dict(os.environ, ROADLENS_API=f"http://127.0.0.1:{port}/api/v1", ROADLENS_DASHBOARD="1")
+    env = dict(os.environ, ROADLENS_EVIDENCE=str(root), ROADLENS_API=f"http://127.0.0.1:{port}/api/v1", ROADLENS_DASHBOARD="1")
     try:
         subprocess.run([sys.executable, "-m", "streamlit", "run", str(ROOT / "app.py"),
                         "--server.address=127.0.0.1", "--server.headless=true",

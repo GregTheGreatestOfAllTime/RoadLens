@@ -1,0 +1,14 @@
+{
+  "minimum_gps_quality": 0.9,
+  "minimum_coverage": 0.8,
+  "minimum_confidence": 0.5,
+  "poor": 3,
+  "critical": 8,
+  "repeat_bonus": 0.1,
+  "missing_image_factor": 0.85,
+  "uncertainty_bonus": 0.1,
+  "merge_seconds": 2,
+  "merge_metres": 8,
+  "mock_caps_kmh": {"Fair": 40, "Poor": 25, "multiple_potholes": 20},
+  "validated_drive_caps_kmh": {}
+}

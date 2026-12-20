@@ -22,7 +22,18 @@ class Payload(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False, str_strip_whitespace=True)
 
 
-class Drive(Payload):
+Source = Literal["primary", "rdd", "pothole", "p2_pothole"]
+Fraction = Annotated[float, Field(ge=0, le=1)]
+
+
+class Coverage(Payload):
+    gps_quality: Fraction | None = None
+    coverage: Fraction | None = None
+    posted_limit_kmh: int | None = Field(default=None, gt=0, le=200)
+
+
+class Drive(Coverage):
+    segment_coverage: dict[int, Coverage] = Field(default_factory=dict)
     drive_id: Identifier
     name: str = Field(min_length=1, max_length=100)
     route: list[Coordinate] = Field(min_length=2, max_length=100000)
@@ -30,6 +41,10 @@ class Drive(Payload):
 
 
 class Detection(Payload):
+    detector_source: Source | None = None
+    model_sources: list[Source] = Field(default_factory=list, max_length=4)
+    model_version: str | None = Field(default=None, max_length=200)
+    gps_quality: Fraction | None = None
     detection_id: Identifier
     drive_id: Identifier
     frame_id: Identifier
@@ -53,6 +68,12 @@ class Detection(Payload):
             raise ValueError("Expected positive-area pixel coordinates in xyxy order")
         if self.class_id is not None and self.class_id != CLASSES[self.class_name]:
             raise ValueError("class_id and class_name disagree")
+        if self.detector_source and self.detector_source not in self.model_sources:
+            self.model_sources.insert(0, self.detector_source)
+        if self.model_sources:
+            self.detector_source = self.model_sources[0]
+        if self.class_name != "D40" and {"pothole", "p2_pothole"}.intersection(self.model_sources):
+            raise ValueError("Pothole specialists only support D40")
         self.class_id = CLASSES[self.class_name]
         return self
 
@@ -119,32 +140,116 @@ def locate(detection, segments):
     return distance, segments[index]["segment_id"]
 
 
+POLICY = json.loads((ROOT / "configs/inspection_policy.json").read_text())
+
+
+def overlap(a, b):
+    x, y, r, bottom = a
+    u, v, w, h = b
+    area = max(0, min(r, w)-max(x, u))*max(0, min(bottom, h)-max(y, v))
+    return area / ((r-x)*(bottom-y)+(w-u)*(h-v)-area)
+
+
+def groups(rows):
+    """Exact tracks first. Only merge nearby untracked boxes or same-frame duplicates."""
+    tracks, recent, result = {}, {}, []
+    for d in sorted(rows, key=lambda r: (r["video_timestamp_s"], r["detection_id"])):
+        key = d["drive_id"], d["class_name"]
+        track = d["track_id"]
+        bucket = tracks.get((*key, str(track))) if track is not None else None
+        active = recent[key] = [g for g in recent.get(key, [])
+                                if d["video_timestamp_s"]-g[-1]["video_timestamp_s"] <= POLICY["merge_seconds"]]
+        if bucket is None and key[1] == "D40":
+            for g in reversed(active):
+                last = g[-1]
+                same = last["frame_id"] == d["frame_id"]
+                if not same and track is not None and last["track_id"] is not None:
+                    continue
+                if (abs(last["distance_m"]-d["distance_m"]) <= POLICY["merge_metres"]
+                        and overlap(last["bbox_xyxy"], d["bbox_xyxy"]) >= (.6 if same else .3)):
+                    bucket = g
+                    break
+        if bucket is None:
+            bucket = []
+            result.append(bucket)
+        if not any(g is bucket for g in active):
+            active.append(bucket)
+        bucket.append(d)
+        if track is not None:
+            tracks[(*key, str(track))] = bucket
+    return result
+
+
+def advisory(s):
+    if s["condition"] == "Critical":
+        return None, "Avoid this section where possible. Arrange urgent inspection."
+    if not s["sufficient"] or s["partial"]:
+        return None, "GPS or inspection coverage is insufficient for this section."
+    if not s["defects"]:
+        return None, "No scored hazards. A missed hazard remains possible."
+    if not s["posted_limit_kmh"]:
+        return None, "Posted speed limit unknown."
+    if any(not c["evidence"] or c["confidence"] < POLICY["minimum_confidence"]
+           for c in s["contributors"]):
+        return None, "Missing image evidence or uncertain detection."
+    caps = (POLICY["mock_caps_kmh"] if s["is_mock"] else
+            POLICY["validated_drive_caps_kmh"].get(s["drive_id"], {}))
+    rule = "multiple_potholes" if s["potholes"] >= 2 else s["condition"]
+    values = [caps.get(s["condition"]), caps.get(rule)]
+    if any(type(n) is not int or n <= 0 for n in values):
+        return None, "No locally validated advisory policy for this drive."
+    speed = min(*values, s["posted_limit_kmh"])
+    return speed, (f"{s['condition']} condition, {s['potholes']} pothole(s). "
+                   f"Policy cap {min(values)} km/h, posted limit {s['posted_limit_kmh']} km/h.")
+
+
 def rank(segments, detections):
-    """Count a given class/track once per drive. Keep raw observations accessible."""
     lookup = {s["segment_id"]: s for s in segments}
     for s in segments:
-        s.update(observations=0, defects=0, score=0., rank=None, partial=s["end_m"]-s["start_m"] < 99.999)
-    seen = set()
-    for d in sorted(detections, key=lambda row: (-row["confidence"], row["detection_id"])):
+        s.update(observations=0, defects=0, potholes=0, priority_score=0., score=0., rank=None,
+                 contributors=[], partial=s["end_m"]-s["start_m"] < 99.999)
+    for d in detections:
         s = lookup[d["segment_id"]]
         s["observations"] += 1
-        key = (d["drive_id"], d["class_name"], str(d["track_id"]))
-        if d["track_id"] is not None and key in seen:
-            continue
-        seen.add(key)
+        if d.get("gps_quality") is not None and s["gps_quality"] is not None:
+            s["gps_quality"] = min(s["gps_quality"], d["gps_quality"])
+    for s in segments:
+        s["sufficient"] = ((s["gps_quality"] or 0) >= POLICY["minimum_gps_quality"]
+                           and (s["coverage"] or 0) >= POLICY["minimum_coverage"])
+    for group in groups(detections):
+        best = max(group, key=lambda d: d["confidence"])
+        s = lookup[best["segment_id"]]
+        evidence = any(d.get("has_evidence") for d in group)
+        repeat = len({d["frame_id"] for d in group}) > 1
+        value = WEIGHTS[best["class_name"]]*best["confidence"]
+        s["score"] += value
+        value *= 1 + POLICY["repeat_bonus"]*repeat
+        value *= 1 if evidence else POLICY["missing_image_factor"]
+        value *= 1 if s["sufficient"] else 1 + POLICY["uncertainty_bonus"]
+        s["contributors"].append(dict(detection_id=best["detection_id"], class_name=best["class_name"],
+                                      confidence=best["confidence"], evidence=evidence,
+                                      points=round(value,3), observations=[d["detection_id"] for d in group]))
+        s["priority_score"] += value
         s["defects"] += 1
-        s["score"] += WEIGHTS[d["class_name"]] * d["confidence"]
-    ordered = sorted(segments, key=lambda s: (-round(s["score"], 3), s["segment_id"]))
+        s["potholes"] += int(best["class_name"] == "D40")
+    ordered = sorted(segments, key=lambda s: (-round(s["priority_score"], 3), s["segment_id"]))
     previous = None
     for i, s in enumerate(ordered, 1):
-        score = s["score"] = round(s["score"], 3)
+        s["score"] = round(s["score"], 3)
+        score = s["priority_score"] = round(s["priority_score"], 3)
+        s["status"] = ("Damage detected" if s["observations"] else
+                       "Inspected, no detections" if s["sufficient"] else "Insufficient data")
         s["condition"], s["priority"] = (
-            ("No scored evidence", "Unranked") if not score else
-            ("Heavy damage", "High") if score >= 6 else
-            ("Moderate damage", "Medium") if score >= 3 else ("Light damage", "Low"))
+            ("Critical", "Urgent") if score >= POLICY["critical"] else
+            ("Poor", "High") if score >= POLICY["poor"] else
+            ("Fair", "Medium") if s["defects"] else
+            ("Adjacent track", "Review") if s["observations"] else
+            ("No detections", "Unranked") if s["sufficient"] else ("Unknown", "Review"))
         if score:
             if score != previous:
                 current = i
             s["rank"] = current
         previous = score
+        s["advisory_kmh"], s["advisory_reason"] = advisory(s)
+        s["advisory_notice"] = "Provisional advisory only. No legal authority or guarantee of safety."
     return ordered

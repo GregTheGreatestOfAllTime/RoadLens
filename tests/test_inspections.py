@@ -104,3 +104,8 @@ class InspectionTests(unittest.TestCase):
             self.assertTrue(page.get("image"))
             self.assertEqual(page.main.selectbox[0].value, "marina-07")
             self.assertEqual(page.metric[4].value, "89.0%")
+            for view in ("Condition map", "Segments", "Reports", "Inspect drive"):
+                page.sidebar.radio[0].set_value(view).run()
+                self.assertFalse(page.exception, view)
+                if view == "Reports":
+                    self.assertTrue(page.get("download_button"))

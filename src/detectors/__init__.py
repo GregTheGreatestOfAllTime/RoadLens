@@ -7,7 +7,7 @@ from .fusion import (
     FusionResult,
     build_fused_detector,
 )
-from .pothole import PotholeYOLOAdapter
+from .pothole import P2PotholeYOLOAdapter, PotholeYOLOAdapter
 from .pothole_segmentation import PotholeSegmentationAdapter
 from .rdd import RDD2022YOLOAdapter
 from .registry import ModelRegistry, create_default_registry
@@ -23,6 +23,7 @@ __all__ = [
     "FusionResult",
     "ModelRegistry",
     "PipelineConfig",
+    "P2PotholeYOLOAdapter",
     "PotholeYOLOAdapter",
     "PotholeSegmentationAdapter",
     "RDD2022YOLOAdapter",

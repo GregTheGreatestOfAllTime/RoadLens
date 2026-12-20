@@ -16,7 +16,7 @@ Use `ROADLENS_DEMO_PORT` and `ROADLENS_UI_PORT` to change the ports. OpenStreetM
 
 - The [mock fixture](../examples/inspection_mock.json) includes two synthetic Chennai routes and 20 observations across all six classes. Illustrations are generated locally. These are examples for the UI, with no measured field performance.
 - Select Marina, then D40. Two observations remain. Select marker `marina-07` or use the observation picker to see 89% confidence. Select a segment row for its detections.
-- The demo seeds missing IDs through the same endpoints on startup and stores data under `data/processed/inspections/demo.sqlite3` and `demo-evidence/`. Keep the demo separate from real drives.
+- The demo seeds missing IDs through the same endpoints on startup and stores data under `data/processed/inspections/demo-v2.sqlite3` and `demo-evidence/`. Keep the demo separate from real drives.
 
 ## Connect the detection pipeline
 
@@ -58,6 +58,7 @@ requests.post(f"{api}/detections", json=[detection], timeout=10).raise_for_statu
 
 | Method | Resource under /api/v1 | Result |
 | --- | --- | --- |
+| POST | /inspections | Save a drive and its detections together, including a drive with zero observations |
 | POST, GET | /drives | Create or list drives |
 | POST, GET | /detections | Save or list observations |
 | GET | /detections/{id} | GPS, box, class, confidence, video time and evidence path |
@@ -68,10 +69,18 @@ requests.post(f"{api}/detections", json=[detection], timeout=10).raise_for_statu
 
 Detection lists, segment queries and stats support `drive_id` and `class_name`. Detection lists also accept `segment_id`. Class filtering recalculates priority within the selected observations and keeps the full route visible.
 
-## Priority rules for this milestone
+## Inspect a recording
 
-The service splits each traversed polyline at 100 m boundaries, keeping bends and flagging partial tails. It sums confidence times the existing [class weights](../configs/class_weights.json) for all six classes, including D44. Each class and track contributes once per drive at peak confidence. Untracked boxes count separately. Raw observations stay accessible.
+Install requirements.txt and the detector checkpoints. Run both services from the repository root with the same evidence directory. In **Inspect drive**, select a short video and a continuous GPX track with timestamped trkpt elements. Enter the video start in seconds relative to the first GPS fix. Leave the posted limit blank unless a single verified limit applies throughout. The sampler interpolates within continuous GPS legs. Split discontinuous tracks before upload. The app processes synchronously and keeps annotated images on disk. Use short clips within Streamlit's upload limit.
 
-Scores of 6 or more are high priority, 3 to below 6 are medium, and positive scores below 3 are low. Equal scores share a rank. Segments without scored observations stay unranked. Partial tails are included without extrapolating to 100 m. These are provisional inspection priorities. The dashboard does not claim a measured physical condition or a calibrated safety rating.
+The default profile leaves P2 off. The optional profile requires the verified checkpoint specified by configs/detectors.stage9-p2.json. P2 supports D40 only. Records can include detector_source, model_sources, model_version and gps_quality. Uploaded versions use checkpoint hash prefixes. The standard profile remains usable without P2.
 
-Run the app tests with `python -m unittest discover -s tests -p test_inspections.py -v`.
+The drive payload accepts coverage and gps_quality between 0 and 1, posted_limit_kmh and one-based segment_coverage overrides. Uploaded GPS quality is the fraction of sampled frames matched, which does not measure positional accuracy. Coverage estimates the fraction of ten 10 m bins sampled per section. Partial tails use the same denominator. Inspected distance is an estimate. The map and downloadable CSV use all classes for segment assessments even when markers are filtered.
+
+## How to interpret results
+
+The API preserves raw observations and the legacy score. Priority points start with class weight times peak confidence per track. Untracked D40 boxes can merge within 2 seconds and 8 m when their overlap is at least 30% IoU, or 60% within one frame. This heuristic can miss or merge nearby defects. The highest confidence observation determines the assigned segment. Multiple frames add 10%, missing images reduce points by 15% and insufficient coverage adds 10% for review. Factors multiply. See [inspection policy](../configs/inspection_policy.json) and restart the API after edits.
+
+Detected damage below 3 points is Fair, 3 to below 8 is Poor and 8 or above is Critical. Unscored segments distinguish insufficient data, no detections and tracks counted next door. Absence of detections cannot establish safety. Critical sections trigger an avoidance and inspection warning. Numeric examples are simulated. Real drives require validated_drive_caps_kmh keyed by drive ID with approved Fair, Poor and multiple_potholes caps. The service withholds a number without adequate coverage, confidence, evidence and a known posted limit. Never use these results as driving instructions.
+
+Run the application checks with python -m unittest discover -s tests -p test_inspections.py and repeat with test_condition.py.

@@ -8,3 +8,4 @@ streamlit-folium>=0.27,<1
 folium>=0.16
 Pillow>=10.1
 pandas
+defusedxml>=0.7.1

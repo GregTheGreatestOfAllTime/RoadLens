@@ -15,11 +15,12 @@ SWITCHES = {
     "primary": "use_primary_detector",
     "rdd": "use_rdd_detector",
     "pothole": "use_pothole_detector",
+    "p2_pothole": "use_p2_pothole_detector",
     "pothole_segmentation": "use_pothole_segmentation",
     "retinexformer": "use_retinexformer",
 }
-DETECTOR_NAMES = ("primary", "rdd", "pothole", "pothole_segmentation")
-FUSION_MODEL_NAMES = ("primary", "rdd", "pothole")
+DETECTOR_NAMES = ("primary", "rdd", "pothole", "p2_pothole", "pothole_segmentation")
+FUSION_MODEL_NAMES = ("primary", "rdd", "pothole", "p2_pothole")
 ROADLENS_CLASSES = {
     "D00": 0,
     "D01": 1,

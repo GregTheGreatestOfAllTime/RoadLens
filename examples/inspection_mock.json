@@ -21,7 +21,15 @@
           80.2846
         ]
       ],
-      "is_mock": true
+      "is_mock": true,
+      "gps_quality": 0.98,
+      "coverage": 0.95,
+      "posted_limit_kmh": 40,
+      "segment_coverage": {
+        "3": {
+          "coverage": 0.4
+        }
+      }
     },
     {
       "drive_id": "santhome",
@@ -44,7 +52,15 @@
           80.2803
         ]
       ],
-      "is_mock": true
+      "is_mock": true,
+      "gps_quality": 0.98,
+      "coverage": 0.95,
+      "posted_limit_kmh": 40,
+      "segment_coverage": {
+        "3": {
+          "coverage": 0.4
+        }
+      }
     }
   ],
   "detections": [
@@ -64,7 +80,10 @@
       "latitude": 13.0562959,
       "longitude": 80.2823681,
       "track_id": "T001",
-      "evidence_path": "mock/D40.png"
+      "evidence_path": "mock/D40.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "marina-02",
@@ -82,7 +101,10 @@
       "latitude": 13.0566707,
       "longitude": 80.2824985,
       "track_id": "T002",
-      "evidence_path": "mock/D20.png"
+      "evidence_path": "mock/D20.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "marina-03",
@@ -100,7 +122,10 @@
       "latitude": 13.0571136,
       "longitude": 80.2826526,
       "track_id": "T003",
-      "evidence_path": "mock/D44.png"
+      "evidence_path": "mock/D44.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "marina-04",
@@ -118,7 +143,10 @@
       "latitude": 13.057548,
       "longitude": 80.2828036,
       "track_id": "T004",
-      "evidence_path": "mock/D01.png"
+      "evidence_path": "mock/D01.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "marina-05",
@@ -136,7 +164,10 @@
       "latitude": 13.0581527,
       "longitude": 80.283014,
       "track_id": "T005",
-      "evidence_path": "mock/D00.png"
+      "evidence_path": "mock/D00.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "marina-06",
@@ -154,7 +185,10 @@
       "latitude": 13.0586404,
       "longitude": 80.283203,
       "track_id": "T006",
-      "evidence_path": "mock/D10.png"
+      "evidence_path": "mock/D10.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "marina-07",
@@ -172,7 +206,10 @@
       "latitude": 13.0587898,
       "longitude": 80.2832671,
       "track_id": "T007",
-      "evidence_path": "mock/D40.png"
+      "evidence_path": "mock/D40.png",
+      "detector_source": "p2_pothole",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "marina-08",
@@ -190,7 +227,10 @@
       "latitude": 13.059296,
       "longitude": 80.283484,
       "track_id": "T008",
-      "evidence_path": "mock/D20.png"
+      "evidence_path": "mock/D20.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "marina-09",
@@ -208,7 +248,10 @@
       "latitude": 13.059628,
       "longitude": 80.2836263,
       "track_id": "T009",
-      "evidence_path": "mock/D00.png"
+      "evidence_path": "mock/D00.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "marina-10",
@@ -226,7 +269,10 @@
       "latitude": 13.0603334,
       "longitude": 80.2839286,
       "track_id": "T010",
-      "evidence_path": "mock/D44.png"
+      "evidence_path": "mock/D44.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-01",
@@ -244,7 +290,10 @@
       "latitude": 13.0555097,
       "longitude": 80.2820168,
       "track_id": "T001",
-      "evidence_path": "mock/D00.png"
+      "evidence_path": "mock/D00.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-02",
@@ -262,7 +311,10 @@
       "latitude": 13.0551457,
       "longitude": 80.2818575,
       "track_id": "T002",
-      "evidence_path": "mock/D10.png"
+      "evidence_path": "mock/D10.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-03",
@@ -280,7 +332,10 @@
       "latitude": 13.0547155,
       "longitude": 80.2816693,
       "track_id": "T003",
-      "evidence_path": "mock/D01.png"
+      "evidence_path": "mock/D01.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-04",
@@ -298,7 +353,10 @@
       "latitude": 13.0542936,
       "longitude": 80.2814847,
       "track_id": "T004",
-      "evidence_path": "mock/D00.png"
+      "evidence_path": "mock/D00.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-05",
@@ -316,7 +374,10 @@
       "latitude": 13.0537095,
       "longitude": 80.2812198,
       "track_id": "T005",
-      "evidence_path": "mock/D20.png"
+      "evidence_path": "mock/D20.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-06",
@@ -334,7 +395,10 @@
       "latitude": 13.0532338,
       "longitude": 80.2810002,
       "track_id": "T006",
-      "evidence_path": "mock/D40.png"
+      "evidence_path": "mock/D40.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-07",
@@ -352,7 +416,10 @@
       "latitude": 13.0530862,
       "longitude": 80.2809321,
       "track_id": "T007",
-      "evidence_path": "mock/D44.png"
+      "evidence_path": "mock/D44.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-08",
@@ -370,7 +437,10 @@
       "latitude": 13.0525743,
       "longitude": 80.2807336,
       "track_id": "T008",
-      "evidence_path": "mock/D40.png"
+      "evidence_path": "mock/D40.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-09",
@@ -388,7 +458,10 @@
       "latitude": 13.0522284,
       "longitude": 80.2806319,
       "track_id": "T009",
-      "evidence_path": "mock/D01.png"
+      "evidence_path": "mock/D01.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     },
     {
       "detection_id": "santhome-10",
@@ -406,7 +479,10 @@
       "latitude": 13.0514936,
       "longitude": 80.2804158,
       "track_id": "T010",
-      "evidence_path": "mock/D20.png"
+      "evidence_path": "mock/D20.png",
+      "detector_source": "primary",
+      "model_version": "mock-v1",
+      "gps_quality": 0.98
     }
   ]
 }
