@@ -9,3 +9,4 @@ folium>=0.16
 Pillow>=10.1
 pandas
 defusedxml>=0.7.1
+XlsxWriter>=3.2,<4

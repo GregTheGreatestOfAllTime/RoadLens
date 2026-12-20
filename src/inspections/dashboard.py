@@ -9,9 +9,9 @@ import streamlit as st
 from PIL import Image, UnidentifiedImageError
 from streamlit_folium import st_folium
 
+from .reports import LABELS, inspection_workbook, report_rows, summary_csv
+
 API = os.getenv("ROADLENS_API", "http://127.0.0.1:8000/api/v1").rstrip("/")
-LABELS = {"D00": "Longitudinal crack", "D01": "Construction joint", "D10": "Transverse crack",
-          "D20": "Alligator crack", "D40": "Pothole", "D44": "White-line wear"}
 COLORS = {"D00": "#1377ba", "D01": "#8b5ccc", "D10": "#c07217",
           "D20": "#dc5234", "D40": "#ba2154", "D44": "#008573"}
 
@@ -225,10 +225,16 @@ def reports(segments, stats, drives, drive_id, key):
         st.subheader("Recent inspections")
         st.dataframe([{k: d.get(k) for k in ("name", "created_at", "length_m", "drive_id")}
                       for d in drives if not drive_id or d["drive_id"] == drive_id], hide_index=True)
-        report = pd.DataFrame(segments).drop(columns=["route"])
-        report["start_gps"] = [s["route"][0] for s in segments]
-        st.download_button("Download all-class segment report", report.to_csv(index=False).encode("utf-8-sig"),
-                           "roadlens-segments.csv", "text/csv", type="primary")
+        st.subheader("Download inspection report")
+        st.caption("Includes all defect classes for the selected drives. "
+                   "Excel includes a second tab with defect scores and evidence availability.")
+        summary, details = report_rows(segments, drives)
+        st.download_button("Download Excel report", inspection_workbook(summary, details),
+                           "roadlens-inspection.xlsx",
+                           "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                           type="primary")
+        st.download_button("Download segment summary (CSV)", summary_csv(summary),
+                           "roadlens-segments.csv", "text/csv")
     with chart:
         st.subheader("Segment conditions")
         distribution = pd.Series([s["condition"] for s in segments]).value_counts()
