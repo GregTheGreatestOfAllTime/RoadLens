@@ -95,6 +95,17 @@ Fusion increased recall and mAP50-95 overall, but the D40 operating point has a 
 
 The segmentation model is registered with `pothole -> D40` but remains disabled by default (`use_pothole_segmentation: false`) while its small held-out evaluation is below a production-quality bar. If enabled, its masks are attached only to matched D40 detections and do not alter detection confidence or model-agreement counts. The RDD model maps longitudinal crack, transverse crack, alligator crack, and pothole to D00, D10, D20, and D40; it does not emit D01 or D44. The specialist models map their verified `pothole` class to D40. Checkpoint sources, revisions, hashes, architecture, and licensing status are documented in the corresponding model directories.
 
+### Stage 6: optional low-light enhancement
+
+Retinexformer is available as an opt-in preprocessing stage for dark frames.
+It preserves original-image inference as the default, supports a manual
+per-frame override, and keeps windshield-glare handling separate. Checkpoint
+setup, verified hashes, attribution, preprocessing details and the current
+evaluation results are recorded in [`docs/retinexformer.md`](docs/retinexformer.md).
+A separate MWPD nighttime set was benchmarked without reusing the consumed
+Stage 5 test split, but its six-frame locked partition is too small to select a
+checkpoint or claim detection improvements.
+
 Independent predictions are saved in `results/benchmarks/rdd2022_yolov8s/sample_predictions.json` and `results/benchmarks/pothole-yolov8m/sample_predictions.json`; regenerate them with `python -m examples.benchmark_detectors` and `python -m examples.benchmark_pothole`. `python -m examples.benchmark_pothole_thresholds` reproduces the Stage 3 threshold sweep (4 detections at 0.05, 1 at 0.10, and none at 0.20 or 0.28; the configured default remains 0.28). The Stage 4 held-out mask evaluation and manually screened clean-road negatives are recorded in `results/benchmarks/pothole-yolov8s-segmentation/evaluation.json`; regenerate them with `python -m examples.benchmark_pothole_segmentation`. The six RoadLens sample images have no authoritative pothole labels, so their visual screening is not treated as ground truth. The model card's published validation mAP is not a RoadLens result.
 
 ### Stage 5 evaluation workflow

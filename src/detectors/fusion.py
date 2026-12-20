@@ -21,6 +21,7 @@ class FusionResult:
 
     detections: list[Detection]
     individual_detections: dict[str, list[Detection]]
+    enhancement: Any | None = None
 
 
 class DetectionFusion:
@@ -272,6 +273,7 @@ class FusedDetector:
         iou_threshold: float = 0.55,
         segmentation_detector: Detector | None = None,
         segmentation_threshold: float | None = None,
+        enhancer: Any | None = None,
     ) -> None:
         if "primary" not in detectors:
             raise ValueError("FusedDetector requires the primary YOLO11 detector")
@@ -303,6 +305,8 @@ class FusedDetector:
         self.confidence_thresholds = dict(confidence_thresholds)
         self.segmentation_detector = segmentation_detector
         self.segmentation_threshold = segmentation_threshold
+        self.enhancer = enhancer
+        self.last_enhancement: Any | None = None
         self.fusion = DetectionFusion(
             canonical_classes, self.confidence_thresholds, iou_threshold
         )
@@ -314,9 +318,21 @@ class FusedDetector:
         imgsz: int = 640,
         conf: float | None = None,
         device: str | int | None = None,
+        manual_enhancement: bool = False,
     ) -> FusionResult:
         if conf is not None:
             DetectionFusion._validate_threshold(conf, "conf")
+        if not isinstance(manual_enhancement, bool):
+            raise TypeError("manual_enhancement must be a boolean")
+        enhancement_metadata = None
+        if self.enhancer is not None:
+            enhancement = self.enhancer.process(source, manual=manual_enhancement)
+            source = enhancement.image
+            enhancement_metadata = enhancement.metadata
+        elif manual_enhancement:
+            raise ValueError("Manual enhancement was requested but no enhancer is configured")
+        self.last_enhancement = enhancement_metadata
+
         individual: dict[str, list[Detection]] = {}
         for name, detector in self.detectors.items():
             threshold = (
@@ -343,7 +359,11 @@ class FusedDetector:
             )
             individual["pothole_segmentation"] = segmentation
             fused = fusion.attach_segmentation_masks(fused, segmentation)
-        return FusionResult(detections=fused, individual_detections=individual)
+        return FusionResult(
+            detections=fused,
+            individual_detections=individual,
+            enhancement=enhancement_metadata,
+        )
 
     def predict(
         self,
@@ -352,9 +372,14 @@ class FusedDetector:
         imgsz: int = 640,
         conf: float | None = None,
         device: str | int | None = None,
+        manual_enhancement: bool = False,
     ) -> list[Detection]:
         return self.predict_with_individuals(
-            source, imgsz=imgsz, conf=conf, device=device
+            source,
+            imgsz=imgsz,
+            conf=conf,
+            device=device,
+            manual_enhancement=manual_enhancement,
         ).detections
 
 
@@ -420,4 +445,14 @@ def build_fused_detector(
         iou_threshold=config.fusion.iou_threshold,
         segmentation_detector=segmentation_detector,
         segmentation_threshold=segmentation_threshold,
+        enhancer=_build_enhancer(config),
+    )
+
+
+def _build_enhancer(config: PipelineConfig) -> Any:
+    from ..enhancement.config import EnhancementConfig
+    from ..enhancement.visibility import VisibilityAwareEnhancer
+
+    return VisibilityAwareEnhancer(
+        EnhancementConfig.from_pipeline_config(config)
     )

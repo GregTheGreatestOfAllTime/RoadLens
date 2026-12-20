@@ -10,3 +10,9 @@ git lfs track "*.pt"
 ```
 
 Confirm that the checkpoint is actually tracked by Git LFS before pushing.
+
+The optional Stage 6 Retinexformer checkpoints are separate from these YOLO
+models. Download instructions, pinned revisions, verified hashes, and the
+disabled-by-default integration are documented in
+[`docs/retinexformer.md`](../docs/retinexformer.md). Enhancement `.pth` files
+under `models/retinexformer/` are intentionally ignored by Git.

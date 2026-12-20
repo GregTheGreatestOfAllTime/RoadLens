@@ -12,12 +12,28 @@ sample_images/
 # Dataset files
 data/raw/
 data/processed/
+data/external/
 datasets/
 
 # Training outputs
 runs/
 wandb/
 
+# Optional enhancement checkpoints
+models/retinexformer/*.pth
+
 # Secrets
 .env
 kaggle.json
+
+# Stage 7 audit deliverables are derived reports, not raw datasets.
+!results/datasets/
+!results/datasets/stage7/
+!results/datasets/stage7/**
+
+# Generated visual review and benchmark images
+results/**/*.jpg
+results/**/*.jpeg
+results/**/*.png
+results/**/*.webp
+results/**/*.mp4
