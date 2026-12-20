@@ -2,6 +2,15 @@
 
 AI-based road damage detection and image-level damage scoring using YOLO11s and the India subset of RDD2022.
 
+**Inspection dashboard** — Start the [mock app and REST API](docs/inspection_app.md) from the repository root. No model weights or training data are needed for this demo.
+
+```bash
+python -m pip install -r requirements-app.txt
+python -m examples.inspection_demo
+```
+
+Open [the dashboard](http://127.0.0.1:8518) or [the interactive API contract](http://127.0.0.1:8010/docs).
+
 **Joining the project?** Start with the [team handoff](docs/HANDOFF.md) for setup, a smoke test and open tasks. The [implementation plan](IMPLEMENTATION_PLAN.md) tracks progress by phase.
 
 **Weather evaluation** — Open the sidebar toggle for paired results on the same 373 labelled Indian images. See [methods and limitations](docs/weather.md) and [class-level results](results/weather/by_class.csv).

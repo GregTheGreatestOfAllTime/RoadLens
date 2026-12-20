@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+pydantic>=2.10,<3
+requests>=2.32,<3
+httpx>=0.28,<1
+streamlit>=1.63
+streamlit-folium>=0.27,<1
+folium>=0.16
+Pillow>=10.1
+pandas

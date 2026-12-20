@@ -1,0 +1,412 @@
+{
+  "drives": [
+    {
+      "drive_id": "marina",
+      "name": "Marina • Beach Road",
+      "route": [
+        [
+          13.0561,
+          80.2823
+        ],
+        [
+          13.0584,
+          80.2831
+        ],
+        [
+          13.0605,
+          80.284
+        ],
+        [
+          13.0621,
+          80.2846
+        ]
+      ],
+      "is_mock": true
+    },
+    {
+      "drive_id": "santhome",
+      "name": "Santhome • South Loop",
+      "route": [
+        [
+          13.0557,
+          80.2821
+        ],
+        [
+          13.0541,
+          80.2814
+        ],
+        [
+          13.0528,
+          80.2808
+        ],
+        [
+          13.0511,
+          80.2803
+        ]
+      ],
+      "is_mock": true
+    }
+  ],
+  "detections": [
+    {
+      "detection_id": "marina-01",
+      "drive_id": "marina",
+      "frame_id": "frame_000002",
+      "video_timestamp_s": 2,
+      "class_name": "D40",
+      "confidence": 0.94,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0562959,
+      "longitude": 80.2823681,
+      "track_id": "T001",
+      "evidence_path": "mock/D40.png"
+    },
+    {
+      "detection_id": "marina-02",
+      "drive_id": "marina",
+      "frame_id": "frame_000008",
+      "video_timestamp_s": 8,
+      "class_name": "D20",
+      "confidence": 0.87,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0566707,
+      "longitude": 80.2824985,
+      "track_id": "T002",
+      "evidence_path": "mock/D20.png"
+    },
+    {
+      "detection_id": "marina-03",
+      "drive_id": "marina",
+      "frame_id": "frame_000014",
+      "video_timestamp_s": 14,
+      "class_name": "D44",
+      "confidence": 0.71,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0571136,
+      "longitude": 80.2826526,
+      "track_id": "T003",
+      "evidence_path": "mock/D44.png"
+    },
+    {
+      "detection_id": "marina-04",
+      "drive_id": "marina",
+      "frame_id": "frame_000020",
+      "video_timestamp_s": 20,
+      "class_name": "D01",
+      "confidence": 0.64,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.057548,
+      "longitude": 80.2828036,
+      "track_id": "T004",
+      "evidence_path": "mock/D01.png"
+    },
+    {
+      "detection_id": "marina-05",
+      "drive_id": "marina",
+      "frame_id": "frame_000026",
+      "video_timestamp_s": 26,
+      "class_name": "D00",
+      "confidence": 0.82,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0581527,
+      "longitude": 80.283014,
+      "track_id": "T005",
+      "evidence_path": "mock/D00.png"
+    },
+    {
+      "detection_id": "marina-06",
+      "drive_id": "marina",
+      "frame_id": "frame_000032",
+      "video_timestamp_s": 32,
+      "class_name": "D10",
+      "confidence": 0.79,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0586404,
+      "longitude": 80.283203,
+      "track_id": "T006",
+      "evidence_path": "mock/D10.png"
+    },
+    {
+      "detection_id": "marina-07",
+      "drive_id": "marina",
+      "frame_id": "frame_000038",
+      "video_timestamp_s": 38,
+      "class_name": "D40",
+      "confidence": 0.89,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0587898,
+      "longitude": 80.2832671,
+      "track_id": "T007",
+      "evidence_path": "mock/D40.png"
+    },
+    {
+      "detection_id": "marina-08",
+      "drive_id": "marina",
+      "frame_id": "frame_000044",
+      "video_timestamp_s": 44,
+      "class_name": "D20",
+      "confidence": 0.85,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.059296,
+      "longitude": 80.283484,
+      "track_id": "T008",
+      "evidence_path": "mock/D20.png"
+    },
+    {
+      "detection_id": "marina-09",
+      "drive_id": "marina",
+      "frame_id": "frame_000050",
+      "video_timestamp_s": 50,
+      "class_name": "D00",
+      "confidence": 0.92,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.059628,
+      "longitude": 80.2836263,
+      "track_id": "T009",
+      "evidence_path": "mock/D00.png"
+    },
+    {
+      "detection_id": "marina-10",
+      "drive_id": "marina",
+      "frame_id": "frame_000056",
+      "video_timestamp_s": 56,
+      "class_name": "D44",
+      "confidence": 0.77,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0603334,
+      "longitude": 80.2839286,
+      "track_id": "T010",
+      "evidence_path": "mock/D44.png"
+    },
+    {
+      "detection_id": "santhome-01",
+      "drive_id": "santhome",
+      "frame_id": "frame_000002",
+      "video_timestamp_s": 2,
+      "class_name": "D00",
+      "confidence": 0.94,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0555097,
+      "longitude": 80.2820168,
+      "track_id": "T001",
+      "evidence_path": "mock/D00.png"
+    },
+    {
+      "detection_id": "santhome-02",
+      "drive_id": "santhome",
+      "frame_id": "frame_000008",
+      "video_timestamp_s": 8,
+      "class_name": "D10",
+      "confidence": 0.87,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0551457,
+      "longitude": 80.2818575,
+      "track_id": "T002",
+      "evidence_path": "mock/D10.png"
+    },
+    {
+      "detection_id": "santhome-03",
+      "drive_id": "santhome",
+      "frame_id": "frame_000014",
+      "video_timestamp_s": 14,
+      "class_name": "D01",
+      "confidence": 0.71,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0547155,
+      "longitude": 80.2816693,
+      "track_id": "T003",
+      "evidence_path": "mock/D01.png"
+    },
+    {
+      "detection_id": "santhome-04",
+      "drive_id": "santhome",
+      "frame_id": "frame_000020",
+      "video_timestamp_s": 20,
+      "class_name": "D00",
+      "confidence": 0.64,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0542936,
+      "longitude": 80.2814847,
+      "track_id": "T004",
+      "evidence_path": "mock/D00.png"
+    },
+    {
+      "detection_id": "santhome-05",
+      "drive_id": "santhome",
+      "frame_id": "frame_000026",
+      "video_timestamp_s": 26,
+      "class_name": "D20",
+      "confidence": 0.82,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0537095,
+      "longitude": 80.2812198,
+      "track_id": "T005",
+      "evidence_path": "mock/D20.png"
+    },
+    {
+      "detection_id": "santhome-06",
+      "drive_id": "santhome",
+      "frame_id": "frame_000032",
+      "video_timestamp_s": 32,
+      "class_name": "D40",
+      "confidence": 0.79,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0532338,
+      "longitude": 80.2810002,
+      "track_id": "T006",
+      "evidence_path": "mock/D40.png"
+    },
+    {
+      "detection_id": "santhome-07",
+      "drive_id": "santhome",
+      "frame_id": "frame_000038",
+      "video_timestamp_s": 38,
+      "class_name": "D44",
+      "confidence": 0.89,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0530862,
+      "longitude": 80.2809321,
+      "track_id": "T007",
+      "evidence_path": "mock/D44.png"
+    },
+    {
+      "detection_id": "santhome-08",
+      "drive_id": "santhome",
+      "frame_id": "frame_000044",
+      "video_timestamp_s": 44,
+      "class_name": "D40",
+      "confidence": 0.85,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0525743,
+      "longitude": 80.2807336,
+      "track_id": "T008",
+      "evidence_path": "mock/D40.png"
+    },
+    {
+      "detection_id": "santhome-09",
+      "drive_id": "santhome",
+      "frame_id": "frame_000050",
+      "video_timestamp_s": 50,
+      "class_name": "D01",
+      "confidence": 0.92,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0522284,
+      "longitude": 80.2806319,
+      "track_id": "T009",
+      "evidence_path": "mock/D01.png"
+    },
+    {
+      "detection_id": "santhome-10",
+      "drive_id": "santhome",
+      "frame_id": "frame_000056",
+      "video_timestamp_s": 56,
+      "class_name": "D20",
+      "confidence": 0.77,
+      "bbox_xyxy": [
+        220,
+        151,
+        420,
+        303
+      ],
+      "latitude": 13.0514936,
+      "longitude": 80.2804158,
+      "track_id": "T010",
+      "evidence_path": "mock/D20.png"
+    }
+  ]
+}
