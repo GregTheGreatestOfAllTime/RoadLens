@@ -12,7 +12,7 @@ from .registry import ModelRegistry, create_default_registry
 from .types import Detection, Detector
 
 
-MODEL_PRIORITY = ("primary", "rdd", "pothole")
+MODEL_PRIORITY = ("primary", "rdd", "pothole", "p2_pothole")
 
 
 @dataclass

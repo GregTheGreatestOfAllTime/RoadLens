@@ -1,6 +1,7 @@
 """Ultralytics adapter for the specialist single-class pothole detector."""
 
 from collections.abc import Callable, Mapping
+import hashlib
 import math
 from pathlib import Path
 from typing import Any
@@ -9,7 +10,18 @@ from .types import Detection
 
 
 POTHOLE_CLASS_MAPPING = {"pothole": "D40"}
+P2_POTHOLE_CHECKPOINT_SHA256 = (
+    "24433e5d2233411862c775e99ea095ac13525eeb15bc9f7442c7cad5f929f442"
+)
 ModelFactory = Callable[[str], Any]
+
+
+def checkpoint_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 class PotholeYOLOAdapter:
@@ -22,12 +34,23 @@ class PotholeYOLOAdapter:
         class_mapping: Mapping[str, str] = POTHOLE_CLASS_MAPPING,
         confidence_threshold: float = 0.28,
         model_factory: ModelFactory | None = None,
+        detector_name: str = "pothole",
+        expected_sha256: str | None = None,
     ) -> None:
         self.checkpoint = Path(checkpoint)
         if not self.checkpoint.is_file():
             raise FileNotFoundError(
                 f"Specialist pothole checkpoint does not exist: {self.checkpoint}"
             )
+        if not detector_name:
+            raise ValueError("detector_name must not be empty")
+        if expected_sha256 is not None:
+            actual_sha256 = checkpoint_sha256(self.checkpoint)
+            if actual_sha256 != expected_sha256:
+                raise ValueError(
+                    f"Checkpoint SHA-256 mismatch for {self.checkpoint}: "
+                    f"expected {expected_sha256}, got {actual_sha256}"
+                )
         if (isinstance(confidence_threshold, bool)
                 or not math.isfinite(confidence_threshold)
                 or not 0 <= confidence_threshold <= 1):
@@ -37,7 +60,7 @@ class PotholeYOLOAdapter:
         if "D40" not in canonical_classes:
             raise ValueError("Canonical RoadLens classes do not include D40")
 
-        self.name = "pothole"
+        self.name = detector_name
         self.canonical_classes = dict(canonical_classes)
         self.class_mapping = dict(class_mapping)
         self.confidence_threshold = float(confidence_threshold)
@@ -158,3 +181,25 @@ class PotholeYOLOAdapter:
                 model_confidences={self.name: confidence},
             ))
         return detections
+
+
+class P2PotholeYOLOAdapter(PotholeYOLOAdapter):
+    """Hash-verified adapter for the optional Stage 9 P2 pothole candidate."""
+
+    def __init__(
+        self,
+        checkpoint: Path,
+        canonical_classes: Mapping[str, int],
+        class_mapping: Mapping[str, str] = POTHOLE_CLASS_MAPPING,
+        confidence_threshold: float = 0.25,
+        model_factory: ModelFactory | None = None,
+    ) -> None:
+        super().__init__(
+            checkpoint=checkpoint,
+            canonical_classes=canonical_classes,
+            class_mapping=class_mapping,
+            confidence_threshold=confidence_threshold,
+            model_factory=model_factory,
+            detector_name="p2_pothole",
+            expected_sha256=P2_POTHOLE_CHECKPOINT_SHA256,
+        )

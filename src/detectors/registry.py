@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Mapping
 
 from .config import DETECTOR_NAMES, SWITCHES, ModelConfig, PipelineConfig
-from .pothole import PotholeYOLOAdapter
+from .pothole import P2PotholeYOLOAdapter, PotholeYOLOAdapter
 from .pothole_segmentation import PotholeSegmentationAdapter
 from .rdd import RDD2022YOLOAdapter
 from .types import Detector
@@ -109,6 +109,24 @@ def create_default_registry() -> ModelRegistry:
         )
 
     registry.register("pothole", load_pothole)
+
+    def load_p2_pothole(
+        model_config: ModelConfig,
+        canonical_classes: Mapping[str, int],
+        project_root: Path,
+    ) -> Detector:
+        if model_config.confidence_threshold is None:
+            raise ValueError("P2 pothole detector requires a confidence threshold")
+        if model_config.checkpoint is None:
+            raise ValueError("P2 pothole checkpoint is not configured")
+        return P2PotholeYOLOAdapter(
+            checkpoint=project_root / model_config.checkpoint,
+            canonical_classes=canonical_classes,
+            class_mapping=model_config.class_mapping,
+            confidence_threshold=model_config.confidence_threshold,
+        )
+
+    registry.register("p2_pothole", load_p2_pothole)
 
     def load_pothole_segmentation(
         model_config: ModelConfig,

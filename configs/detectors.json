@@ -3,6 +3,7 @@
     "use_primary_detector": true,
     "use_rdd_detector": true,
     "use_pothole_detector": true,
+    "use_p2_pothole_detector": false,
     "use_pothole_segmentation": false,
     "use_retinexformer": false
   },
@@ -16,7 +17,8 @@
     "confidence_thresholds": {
       "primary": 0.2,
       "rdd": 0.1,
-      "pothole": 0.28
+      "pothole": 0.28,
+      "p2_pothole": 0.25
     }
   },
   "models": {
@@ -45,6 +47,13 @@
     "pothole": {
       "checkpoint": "models/pothole-yolov8m/best.pt",
       "confidence_threshold": 0.28,
+      "class_mapping": {
+        "pothole": "D40"
+      }
+    },
+    "p2_pothole": {
+      "checkpoint": "results/benchmarks/stage8-d40/training_outputs/checkpoint_binaries/P2_verified_yolov8s_specialist/weights/best.pt",
+      "confidence_threshold": 0.25,
       "class_mapping": {
         "pothole": "D40"
       }

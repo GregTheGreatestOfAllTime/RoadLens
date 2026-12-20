@@ -106,12 +106,13 @@ at:
 
 A candidate-only profile is provided at
 [`configs/detectors.stage9-p2.json`](../../../configs/detectors.stage9-p2.json).
-It changes only the specialist checkpoint path; the default
-[`configs/detectors.json`](../../../configs/detectors.json) remains unchanged.
-The candidate retains the existing class mapping, specialist confidence
-threshold `0.28`, fusion threshold `0.28`, and fusion IoU `0.4`. Load the
-candidate explicitly by passing its path to `load_pipeline_config(config_path)`
-before constructing the registry/fused detector.
+Stage 10 registers P2 as a separate optional `p2_pothole` detector. The default
+[`configs/detectors.json`](../../../configs/detectors.json) keeps P2 disabled
+and leaves its existing fusion model list unchanged. The candidate profile
+retains the existing pothole detector and adds P2 to fusion at confidence
+`0.25`; its fusion IoU remains `0.4`. Load the candidate explicitly by passing
+its path to `load_pipeline_config(config_path)` before constructing the
+registry/fused detector.
 
 The P2 weights are not added to Git. A deployment checkout must provision the
 checkpoint at the configured path and verify its SHA-256 before activation.
