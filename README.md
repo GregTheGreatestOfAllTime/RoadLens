@@ -104,8 +104,8 @@ python -m unittest discover -s tests -p test_condition.py
 
 ## 7. Demo and pitch links
 
-- [Run the interactive dashboard demo](#4-setup-and-run) with the [included sample](examples/inspection_mock.json).
-- The video and pitch deck are not published in this repository.
+- Pitch-Video--.
+- Demo Video--https://drive.google.com/file/d/154f4VYoTeXQF8nhuh_HG5lIeum6KCqBB/view?usp=drive_link
 
 ## 8. Team
 
