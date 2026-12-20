@@ -1,18 +1,17 @@
 """Local RoadLens dashboard. Run with streamlit run app.py."""
 import json
+import os
 from pathlib import Path
 from tempfile import mkdtemp
 
 import pandas as pd
 import streamlit as st
 
-from src.audit import ROOT, run
-from src.video_gps import timestamp
+ROOT = Path(__file__).resolve().parent
 
 st.set_page_config(page_title="RoadLens · Route audit", layout="wide")
 base = ROOT / "data/processed"
 st.title("RoadLens")
-st.caption("ROAD CONDITION AUDIT   /   YOLO11s   /   INDIA")
 
 
 def show_weather():
@@ -60,6 +59,13 @@ if st.sidebar.toggle("Weather evaluation"):
     show_weather()
     st.stop()
 
+if st.sidebar.toggle("Inspection dashboard", value=os.getenv("ROADLENS_DASHBOARD") == "1"):
+    from src.inspections.dashboard import show
+
+    show()
+    st.stop()
+
+st.caption("ROAD CONDITION AUDIT   /   INDIA")
 with st.sidebar:
     st.header("Audit a drive")
     drives = {f"{city.title()} · India": base / city for city in ("faridabad", "gurugram", "chandigarh", "delhi", "panipat")
@@ -97,6 +103,9 @@ if st.session_state.get("inputs") != signature:
 if submit:
     st.session_state.pop("result", None)
     try:
+        from src.audit import run
+        from src.video_gps import timestamp
+
         offset = timestamp(start)
         base.mkdir(parents=True, exist_ok=True)
         out = Path(mkdtemp(prefix="audit-", dir=base))
